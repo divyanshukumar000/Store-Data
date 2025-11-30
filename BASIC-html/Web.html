@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+        .section-head p {
+            text-align: center;
+            height:5vh;
+            font-size: 20px;
+            background-color: blue;
+            color: white;
+        }
+        .section-1 {
+            width: 100%;
+            height: 10vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+        }
+
+        .section-1-left {
+            margin-left: 20px;
+        }
+
+        .section-1-left img {
+            width: 200px;
+            align-items: center;
+        }
+
+        .section-1-right {
+            position: relative;
+        }
+
+        .section-1-right ul li {
+            display: inline;
+            margin-left: 10px;
+            font-size: 20px;
+        }
+
+        .section-1-right ul li:hover {
+            color: rgb(250, 65, 14);
+        }
+
+        .section-1-right ul {
+            margin-right: 50px;
+        }
+
+        .section-1-right button {
+            margin-left: 10px;
+            background-color: #f96027;
+            width: 100px;
+            height: 40px;
+            color: white;
+            border-radius: 10px;
+            border-style: none;
+        }
+
+        .dropdown {
+            position: absolute;
+            background-color: white;
+            display: none;
+
+        }
+
+        .dropdown ul {
+            padding-left: 0px;
+            margin-right: 0px;
+            margin-left:0px;
+        }
+
+        .dropdown ul li {
+            display: block;
+            padding: 20px 30px;
+            font-size: 15px;
+            margin-left:0px;
+            padding-left:0px;
+            color: black !important;
+        }
+
+        .section-1-right ul li:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown ul li:hover {
+            color: white;
+            background-color: orange;
+            cursor: pointer;
+
+        }
+
+        .section-2 {
+            width: 100%;
+            height: 75vh;
+            background-color: #e9ebec;
+        }
+
+        .section-2-left h1 {
+            margin-top: 80px;
+            color: #113877;
+            font-family: familyDosis, sans-serif;
+            font-weight: 600;
+        }
+
+        .section-2-left h2 {
+            font-size: 18px;
+            margin-top: 40px;
+            font-family: familyDosis, sans-serif;
+        }
+        .section-2-right img {
+            margin-top: 60px;
+        }
+
+        .section-3-left img {
+            margin-top: 70px;
+        }
+
+        .section-3 h2 {
+            margin-top: 80px;
+            color: #113877;
+            font-family: familyDosis, sans-serif;
+            font-weight: 600;
+        }
+
+        .section-3 button {
+            width: 350px;
+            height: 50px;
+            background: linear-gradient(to left, #6a11cb 0%, #2575fc 100%);
+            border-radius: 10px;
+            border-style: none;
+            color: white;
+            font-weight: 500;
+            margin-top: 20px;
+        }
+
+        .menu_bar {
+            position: absolute;
+            right: 0%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        @media(max-width:992px) {
+            .section-3 {
+                position: relative;
+                top: 320px;
+            }
+        }
+
+        @media(max-width:992px) {
+            .section-4 {
+                position: relative;
+                top: 300px;
+            }
+        }
+
+        .section-4 h2 {
+            text-align: center;
+            font-size: 30px;
+            margin-top: 70px;
+            font-family: sans-serif;
+            color: rgba(63, 16, 232, 0.945);
+            font-weight: 600;
+        }
+
+        .section-4 p {
+            text-align: center;
+            font-size: 18px;
+            font-family: sans-serif;
+        }
+
+        .card {
+            /* width: 300px; */
+            height: 320px;
+            display: flex;
+            text-align: center;
+            align-items: center;
+            border-radius:20px;
+        }
+        .section-4 i{
+            font-size:25px;
+            width: 72px;
+            height:72px;
+            line-height:72px;
+            margin-top:30px;
+            border-radius:50%;
+            background-color: #2575fc;
+            color: aliceblue;
+        }
+        .design{
+            font-weight:600;
+            font-size:19px;
+            font-family:'dosis',sans-serif;
+            padding:10px, 0px;
+        }
+        .section-4 p{
+            line-height:1.5;
+            font-weight: 400;
+            font-family:'dosis',sans-serif;
+            margin-top:10px;
+        }
+        .section-4 a{
+            color:#113877;
+            font-weight: 500;
+            font-size:17px;
+            text-decoration:none;
+        }
+        .section-4 .card:hover{ 
+            transition:0.5s;
+            background-image:url(https://www.webhouseindia.com/public/front/images/background-image3.svg);
+            background-repeat: no-repeat;
+            background-position:bottom right;
+            background-color:rgb(196, 235, 250);
+            background-size:30%;
+        }
+        .section-5 h1{
+            margin-top:120px;
+            font-weight:bold;
+            text-align:center;
+            font-size:31px;
+            font-family:'dosis',sans-serif;
+        }
+        .section-5 p{
+            text-align: center;
+            margin-top:20px;
+            font-size:18px;
+            font-weight:600;
+        }
+        .section-5 img{
+            border-radius:10px;
+            margin-top:20px;
+        }
+        .section-5 .card{
+            height:370px;
+        }
+        .section-5 a{
+            color: #60605f;
+            font-size:16px;
+            font-family:'dosis',sans-serif;
+            text-decoration:none;
+        }
+
+        .section-5 .card:hover{ 
+            background-color:#c1f5cd;
+            background-size:30%;
+        }
+        @media(max-width:992px){
+            .section-5{
+                position: relative;
+                top:192px;
+            }
+        }
+        .section-6{
+            height:40vh;
+            background-color:#e9ebec;
+            margin-top:80px;
+            text-align: center;
+        }
+        .section-6 ul{
+            padding-top:40px;
+            color:#f96027;
+        }
+        .section-6 ul li{
+            display: inline;
+            font-size:38px;
+        }
+        .section-6 a{
+            font-size:18px;
+            color:black;
+        }
+        .section-6 p{
+            font-size:34px;
+        }
+        @media(max-width:992px){
+        .section-6{
+            position: relative;
+             top:192px;
+            }
+        }
+        .section-7{
+            background-image:url(https://www.webhouseindia.com/public/front/images/backgroun-image-arrow.png);
+            background-repeat: no-repeat;
+            background-position:initial;
+        }
+        .section-7 p{
+            font-size:31px;
+            margin-top:20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .section-7 h3{
+            font-size:18px;
+            text-align: center;
+        }
+         @media(max-width:992px){
+            .section-7{
+                position: relative;
+                top:400px;
+            }
+        }
+        .section-8{
+            background-color: #e9ebec;
+            margin-top:40px;
+        }
+        .section-8 p{
+            padding-top:30px;
+            text-align: center;
+            font-size:31px;
+            font-weight:bold;
+        }
+        .section-8 h4{
+            text-align: center;
+            font-size:21px;
+        }
+        .section-8 .card{
+            height:100px; 
+            border-style:none;
+        }
+         @media(max-width:992px){
+            .section-8{
+                position: relative;
+                top:392px;
+            }
+        }
+        .section-9{
+            height:50vh;
+            width:100%;
+            text-align: center;
+            background:linear-gradient(to left, #9f26b5 0, #295ee3 100%);
+        }
+        .section-9 h3{
+            padding-top:50px;
+            font-size:34px;
+            text-align: center;
+            color:white;
+        }
+        .section-9 p{
+            font-size:24px;
+            color:white;
+            text-align: center;
+        }
+        .section-9 button{
+           background-color: #f96027;
+           color:white;
+        }
+          @media(max-width:992px){
+            .section-9{
+                position: relative;
+                top:400px;
+            }
+        }
+        .section-10 h4{
+            font-size:31px;
+        }
+        .section-10 p{
+            font-size:18px;
+            /* margin:8px; */
+        }
+        .section-10 .card{
+            height:150px;
+            border-radius:0px;
+            box-shadow: #c1f5cd;
+        }
+        .section-10 .card img{
+            margin-top:45px;
+        }
+        .section-10-inner .card{
+            height:150px;
+            border-bottom-right-radius:50px;
+            border-bottom-left-radius:50px;
+            border-top-left-radius:50px;
+        }
+        .section-10-inner .card:hover{
+            background-color: #f96027;
+            color:white;
+            transition:0.5s;
+        }
+          @media(max-width:990px){
+            .section-10{  
+                position: relative;
+                top:460px;
+            }
+        }
+        .section-11{
+            text-align: center;
+            align-items: center;
+        }
+        .section-11 h5{
+            font-size:37px;
+            margin-top:50px;
+        }
+        .section-11 .card{
+            height:500px;
+        }
+        .section-11 input{
+            margin-top:20px; 
+            width:350px;
+            text-align: center;
+        }
+        .section-11 a{
+            text-decoration:none;
+            color: black;
+        }
+        .section-11 .card:hover{
+            background-color: #c1f5cd;
+            transition:1s;
+        }
+        @media(max-width:992px){
+            .section-11{
+                position: relative;
+                top:380px; 
+            }
+        }
+        .section-last{
+            
+            background-image: url(https://www.webhouseindia.com/public/images/webhouseindia-footer-background.jpg);
+            background-position:center;
+            background-repeat: no-repeat;
+            background-blend-mode: multiply;
+            padding-top:74px;
+            margin-top:-100px;
+            color:white;
+            font-weight:500;
+        }
+        .section-last ul{
+            list-style:none;
+            padding:0;
+            margin:0;
+            letter-spacing:.1px;
+        }
+        .section-last h6{
+            font-size:24px;
+        }
+        .section-last ul li a{
+            font-size:18px;
+            text-decoration:none;
+            color:white;
+        }
+        .section-last ul li a:hover{
+            color: #f96027;
+            transition:.5s;
+        }
+         @media(max-width:992px){
+            .section-last{
+                position: relative;
+                top:380px;
+                height:700px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- header section -->
+    <div class="section-head">
+        <p>Start Your Online Journey Today !</p>
+    </div>
+    <!-- header section end -->
+
+    <div class="container-fluid section-1">
+        <div class="section-1-left">
+            <img src="https://www.webhouseindia.com/public/front/images/logos/webhouseindia-logo.png" alt=""
+                class="img-fluid mt-2 ">
+        </div>
+        <div class="section-1-right d-none d-xl-block d-md-none">
+            <ul>
+                <li><i class="fa-solid fa-house"></i>Home</li>
+                <li>Services
+                    <div class="dropdown">
+                        <ul>
+                            <li>>Website Design</li>
+                            <li>>Emcommerce Website</li>
+                            <li>>Web Application</li>
+                            <li>>Mobile App Development</li>
+                            <li>>Graphic Designing</li>
+                            <li>>SEO/SEM</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>Work Portfolio</li>
+                <li>Client Review</li>
+                <li>Contact Us</li>
+                <li>
+                    <button>Let`s Talk</button>
+                </li>
+            </ul>
+
+
+        </div>
+        <div class="menu_bar">
+            <i class="fa-solid fa-bars  d-md-block d-xl-none" style="font-size:30px;"></i>
+        </div>
+    </div>
+
+    <div class="container-fluid section-2">
+        <div class="container section-2-left">
+            <div class="row">
+                <div class="col-lg-6 order-2">
+                    <h1>Webhouseindia - Your Trusted Website design Company in Patna, Bihar</h1>
+                    <h2>We are <b>Web Designers, Developers & Digital Marketing Company From Patna</b> dedicated to
+                        creative and results-driven web-based solutions using the latest trends and technologies</h2>
+
+                    <button class="btn btn-lg fs-5" style="background-color: #f96027;">
+                        <i class="fa-brands fa-telegram"></i>Quick Query</button>
+                    <button class="btn btn-primary btn-lg"><i class="fa-solid fa-bolt"></i>Explore Our Portfolio</button>
+
+                </div>
+
+                <div class="col-lg-6 order-1">
+                    <div class="section-2-right">
+                        <img src="https://www.webhouseindia.com/public/front/images/banners/WebhouseIndia-web-design-company-india.png"
+                            alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container section-3 ">
+        <div class="row">
+            <div class="col-lg-6">
+                <img src="https://www.webhouseindia.com/public/front/images/webhouseindia-banner.png" alt="img-fluid"
+                    style="width:100%">
+            </div>
+            <div class="col-lg-6">
+                <h2>One Stop Solution For Website Design, Custom Web Application & <span>eCommerce Website Design
+                        Services</span> in Patna</h2>
+                <p style="font-size:20px; margin-top:30px; font-weight:bold;">Transforming Brands through Research
+                    Driven Web Design !™</p>
+
+
+                <p style="font-size:20px;"><b>Webhouseindia:</b>Your Trusted Website Design Company in Patna with Over 6
+                    Years of Expertise. Our flagship services include</p>
+                <p style="font-size:20px;"><b>Website Design, Ecommerce Website Design, Custom Web Application
+                        Development,SEO, & UI/UX Design</b> services. With all of our services under one roof, were able
+                    to provide a cohesive approach to your online marketing, driving the marketing results you deserve.
+                    We have the ability to market your website through visual appeal, best-practice user-experience
+                    design, and SEO expertise to bring traffic to your professional website & online marketing tool, and
+                    convert them into customers.</p>
+                <button>Let`s talk to grow your bussiness oniline >></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-4">
+        <h2>What We Do - Our Core Services</h2>
+        <p>We provides innovative web technology services for <b>startups, companies, large & small businesses.</b> We
+            always delivers best in <br> class results for the clients at affordable cost.</p>
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-3 col-lg-4 col-md-4 col-12 mt-5">
+                    <div class="card">
+                        <i class="fa-solid fa-laptop"></i>
+                        <div class="design">Website Design</div>
+                        <p>We design dynamic website which are fully responsive & easy to maintain.</p>
+                        <a href="">Read More -></a>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 mt-5">
+                    <div class="card">
+                        <i class="fa-solid fa-cart-shopping" style="background-color: #f96027;"></i>
+                        <div class="design">eCommerce Website</div>
+                        <p>We develop custom ecommerce website design for our clients which sells</p>
+                        <a href="">Read More -></a>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 mt-5">
+                    <div class="card">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <div class="design">Web App Development</div>
+                        <p>We build custom ecommerce websites which are best in class with all the features.</p>
+                        <a href="">Read More -></a>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 mt-5">
+                    <div class="card">
+                        <i class="fa-solid fa-mobile" style="background-color: #f96027;"></i>
+                        <div class="design">Mobile Application</div>
+                        <p>Our expert developer make hybrid, cross, native mobile apps for android & Ios.</p>
+                        <a href="">Read More -></a>
+                    </div>
+                </div>
+            
+                <div class="col-xl-3 col-lg-4 col-md-4 mt-5 mx-auto">
+                    <div class="card">
+                        <i class="fa-brands fa-google"></i>
+                        <div class="design">SEO/SEM</div>
+                        <p>Our team uses modern seo services, backed by the best digital marketing practices</p>
+                        <a href="">Read More -></a>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 mt-5 mx-auto">
+                    <div class="card">
+                      <i class="fa-solid fa-paintbrush" style="background-color: #f96027;"></i>
+                        <div class="design">UI/UX Designing</div>
+                        <p>We design awesome app wireframes, logos, social media post .</p>
+                        <a href="">Read More -></a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div class="section-5">
+        <h1>The Proof is in The Work</h1>
+        <p>Go through our recent projects and discover how we`ve made difference for several businesses !</p>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="card" style="margin-top:30px;">
+                        <img src="https://www.webhouseindia.com/public/images/portfolio/securefree-sanitary-brand-nQeOvX45a-webhouseindai_mockup.webp" alt="">
+                        <a href="">www.Qatarmovingservices24hrs.com</a>
+                        <a href="" style="  color:#295EE3;text-decoration:none;font-size:17px;">Visit Site</a>
+                    </div>
+                </div>
+                 <div class="col-lg-4 col-md-6 col-12">
+                    <div class="card" style=" margin-top:30px;">
+                        <img src="https://www.webhouseindia.com/public/images/portfolio/levane-pharmaceutical-company-Updlnrq8a-webhouseindai_mockup.webp" alt="">
+                        <a href="">www.Levane.in</a>
+                        <a href="" style="  color:#295EE3;text-decoration:none;font-size:17px;">Visit Site</a>
+                    </div>
+                </div>
+                 <div class="col-lg-4 col-md-6 col-12">
+                    <div class="card" style="margin-top:30px;">
+                        <img src="https://www.webhouseindia.com/public/images/portfolio/cropin-corporate-website-india-lmknqF226.jpg" alt="">
+                        <a href="">www.Cropin.com</a>
+                        <a href="" style="  color:#295EE3;text-decoration:none;font-size:17px;">Visit Site</a>
+                    </div>
+                </div>
+                <div class="but mt-5" style="text-align: center;">
+                <button class="btn btn-lg btn-primary"><i class="fa-solid fa-bolt"></i>Explore Our Portfolio</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-6">
+        <ul>
+            <div>
+            <img src="https://www.webhouseindia.com/public/front/images/google-logo.svg" alt="" style="margin-bottom:35px; margin-right:20px;">
+            <li style="font-size:68px;">4.9</li>
+            <li><i class="fa-solid fa-star"></i></li>
+            <li><i class="fa-solid fa-star"></i></li>
+            <li><i class="fa-solid fa-star"></i></li>
+            <li><i class="fa-solid fa-star"></i></li>
+            <li><i class="fa-solid fa-star-half"></i></li>
+            </div>
+        </ul>
+        <a href="">Read All Goggle Review</a>
+        <p>4.9/5 Rating by 170+ <b style="color:#4e5cdb;">Clients on Google, Glassdoor, Cluth & GoodFirms</b></p>
+        <img src="https://www.webhouseindia.com/public/front/images/verified-clients-webh.png" alt="">
+    </div>
+
+
+    <div class="section-7">
+        <p>What Our Valuable Customer Say.</p>
+        <h3>Rated <span style="background-color: #f96027; color:white;">4.9</span> by Verified Clients</h3>
+        <div style="text-align: center; margin-top:20px;">
+         <button class="btn btn-primary btn-md"><i class="fa-solid fa-bolt"></i>Read All review</button>
+        </div>
+    </div>
+
+
+
+    <div class="section-8">
+        <p>Trusted By Established Business & Brands</p>
+        <h4>Powering 180+ Businesses</h4>
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/clients/kamdhenu-cement.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5" >
+                        <img src="https://www.webhouseindia.com/public/front/images/clients/venus-star.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/clients/jpbulandcement.webp" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/clients/securefree.webp" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/clients/landingecommerce/times-quartz.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/clients/elysia-medical.webp" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/clients/asia-pacific.webp" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/clients/delhi-public-school.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/clients/hariyalihub-logo.png" alt="" style="margin-top:30px; width:120px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">    
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/clients/sunilsoundservice.webp" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                     <img src="https://www.webhouseindia.com/public/front/images/clients/rajkumarseeds.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                    <img src="https://www.webhouseindia.com/public/front/images/clients/buxar-foundation.webp" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                    <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                    <img src="https://www.webhouseindia.com/public/front/images/clients/levane-pharmaceutical-company.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                    <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                     <img src="https://www.webhouseindia.com/public/front/images/clients/pawit-rishta.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                    <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                    <img src="https://www.webhouseindia.com/public/front/images/clients/hempbuti-logo.png" alt="" style="margin-top:30px; width:150px; height:40px;">
+                    </div>
+                </div>
+                 <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                    <img src="https://www.webhouseindia.com/public/front/images/clients/jeevandata.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                 <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                    <img src="https://www.webhouseindia.com/public/front/images/clients/brandvision.webp" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                  <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                    <img src="https://www.webhouseindia.com/public/front/images/clients/neha-ashi-international.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                  <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                     <img src="https://www.webhouseindia.com/public/front/images/clients/aconfin.webp" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                 <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                     <img src="https://www.webhouseindia.com/public/front/images/clients/movers-packers.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                     <img src="https://www.webhouseindia.com/public/front/images/clients/pragatizone.png" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-4 col-6">
+                    <div class="card mt-5">
+                     <img src="https://www.webhouseindia.com/public/front/images/clients/truly-aqua.webp" alt="" style="margin-top:10px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="section-9">
+        <h3>Are You Ready to Grow Your Business Online With <br>#1 Website Development Company in Patna ?</h3>
+        <p>Click the button below for a free proposal</p>
+        <div>
+            <button class="btn btn-lg"><i class="fa-solid fa-comments"></i>Get Free Website Proposal/Quolation</button>
+        </div>
+    </div>
+
+    <div class="container section-10 mt-5">
+        <div class="row">
+            <div class="col-lg-6 col-md-12">
+        <h4>Technology Stack</h4>
+        <p>Webhouseindia have an in-house team of technical experts to <br>help you bring your designs to reality, whether your have a <br>website project, custom web application or android app.</p>
+
+        <p>We always use modern technology to design and develop most <br>advanced and agile platform for businesses and startups. We<br>are expertise in <b>Laravel, Wordpress, Bootstrap, Reactjs, <br>Nodejs, Vuejs, Angular, Cakephp, MongoDB, MySQl,<br>Digitalocean, AWS, Azure etc</b></p>
+            <div class="section-10-inner">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/technology/web_Design/nodejs.svg" alt="">
+                        <p>NodeJs</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="card mt-5">
+                        <img src="https://www.webhouseindia.com/public/front/images/technology/web_Design/laravel.svg" alt="">
+                        <p>Laravel</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-12">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-12">
+            <div class="card mt-5">
+                <img src="https://www.webhouseindia.com/public/front/images/technology/web_Design/Vuejs.svg" alt="">
+                <p>Vuejs</p>
+            </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-12">
+            <div class="card mt-5">
+                <img src="https://www.webhouseindia.com/public/front/images/technology/web_Design/reactjs.svg" alt="">
+                <p>ReactJs</p>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-12">
+            <div class="card mt-5 mx-auto">
+                <img src="https://www.webhouseindia.com/public/front/images/technology/mysql.png" alt="">
+                <p>MySql</p>
+            </div>
+            </div>
+            </div>
+            
+            
+        </div>
+        </div>
+    </div>
+
+    <div class="container section-11 mt-5">
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+        <h5>Let's 5x Your Online Business With <br>Webhouseindia!</h5>
+        <p>Whatever your requirement, it should be a dynamic website, a complex web application, an ecommerce <br>website, mobile app (or) digital marketing we have a solution for you. Lets talk !</p>
+        <h5 style="color: #f96027; font-weight:bold;">30 Day Money-Back Guarantee</h5>
+        <p>If you're not 100% satisfied with Webhouseindia services, we'll refund your payment. No hassle, no risk.</p>
+        <button class="btn btn-md btn-primary"><i class ="fa-brands fa-telegram"></i>Get Quote</button>
+        <button class="btn btn-md" style="background-color: #f96027; color:white;"><i class="fa-solid fa-bolt"></i>Contact us</button>
+        </div>
+        <div class="col-lg-4 col-md-12 mt-5">
+            <div class="card">
+                <h5 style="font-size:27px;">Get Free <span style="color: #f96027;">Website Design </span>Proposal Today !</h5>
+                <p>Free Consultation</p>
+                <p>Enter your phone number and we'll connect you with the right person</p>
+                <input type="text" placeholder="Enter Your Name">
+                <input type="number" placeholder="Enter Your Phone Number">
+                <button class="btn btn-lg btn-primary" style="margin-top:20px; width:350px;">Submit</button>
+                <p style="margin-top:20px;">Call For Free Consultancy</p>
+                <button style="width:200px; background-color:white; border-radius:40px;"><a href=""><i class="fa-solid fa-phone"></i> +91 6207742806</a></button>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="container-fluid section-last mt-5">
+        <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 col-6">
+                <h6>Helpful Menu</h6>
+                <ul>
+                    <li><a href="">>Home</a></li>
+                    <li><a href="">>About us</a></li>
+                    <li><a href="">>Why choose us ?</a></li>
+                    <li><a href="">>How we work</a></li>
+                    <li><a href="">>FAQS</a></li>
+                    <li><a href="">>Terms & Condition</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <h6>Services</h6>
+                <ul>
+                    <li><a href="">>Website Design</a></li>
+                    <li><a href="">>Ecommerce Website</a></li>
+                    <li><a href="">>Web Application</a></li>
+                    <li><a href="">>Mobile Application</a></li>
+                    <li><a href="">>UI/UX Designing</a></li>
+                    <li><a href="">>SEO/SEM</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <h6>Quick Links</h6>
+                <ul>
+                    <li><a href="">>Work Portfolio</a></li>
+                    <li><a href="">>Client Reviews</a></li>
+                    <li><a href="">>Carrers</a></li>
+                    <li><a href="">>Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <h6>Supports</h6>
+                <ul>
+                    <li><a href=""><i class="fa-solid fa-location-dot"></i>Building No.-159, 3rd Floor, Bhagwat Nagar Main Rd, near Your’s Super Market, Kumhrar, Patna, Bihar 800026</a></li>
+                    <li><a href=""><i class="fa-solid fa-phone-volume"></i>+91 9709796347 (India)</a></li>
+                    <li><a href=""><i class="fa-solid fa-phone"></i>+974 31552635 (Doha, Qatar)</a></li>
+                    <li><a href=""><i class="fa-solid fa-envelope"></i>Info@WebhouseIndia.com</a></li>
+                    <li><a href=""><i class="fa-solid fa-envelope"></i>Support@WebhouseIndia.com</a></li>
+                </ul>
+            </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+    *{
+        margin:0px;
+        padding:0px;
+        box-sizing: border-box;
+    }
+    html, body {
+  width: 100%;
+  overflow-x: hidden; /* 👈 prevents horizontal scroll / right margin */
+}
+.navbar {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999; 
+  padding: 15px ;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  align-items: center;
+  background-color: #202e3b;
+}
+.navbar .logo h2{
+    color:white;
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+}
+.navbar ul li{
+    position: relative;
+}
+.navbar ul li a{
+    text-decoration: none;
+    color:gray;
+    font-size:18px;
+}
+.search{
+    position: relative;
+    width:150px;
+}
+.search input{
+    width:100%;
+    height:40px;
+    font-size:16px;
+    border: 1px solid white;
+    color: white !important;
+    text-align: center;
+    background-color:transparent;
+}
+.search input:hover,
+.search input:focus {
+    background-color: white;
+    color: #eb8e05 !important; 
+    outline: none;
+}
+.search:hover i {
+    color:#eb8e05;
+}
+.search i{
+    position: absolute;
+    right: 12px;
+    top: 55%; 
+    transform: translateY(-50%);
+    color:white;
+    font-size: 16px;
+    cursor: pointer;
+}
+.menu i{
+    color:white ;
+    font-size:24px;
+}
+.navbar ul li ul.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    z-index: 10;
+    background-color:gray; /* dark background */
+    padding: 10px 0;
+    border-radius: 5px;
+}
+.navbar ul li:hover ul.dropdown {
+    display: block;
+}
+.dropdown-item {
+    display: block;
+    padding: 8px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.dropdown-item:hover {
+    background-color: #eb8e05;
+    color: white;
+}
+.main{
+    position: relative;
+    width:100%;
+    height:50vh;
+    overflow:hidden;
+    margin-top:70px;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.main::after {
+  content: "";
+  position: absolute;
+  inset: 0; 
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+
+.main img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.main .content {
+  position: absolute;
+  top: 60%;
+  left:25%;
+  transform: translate(-50%, -50%);
+  z-index:999;
+  color: white;
+}
+
+.main .content h2 {
+  font-size: 3rem;
+  font-weight: bold;
+}
+.main .content p{
+    font-size:20px;
+    color:#d6d3d1;
+}
+.links {
+  position: absolute;
+  top: 60%;
+  right: 10%; 
+  transform: translateY(-50%);
+  z-index: 999;
+  color: #fff;
+  text-align: right;
+}
+.links a {
+  color: #eb8e05;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+.links p {
+  display: inline;
+  color: #fff;
+  margin-left: 5px;
+}
+.section-about{
+  margin-top:100px;
+}
+
+.section-about h3{
+  font-size:18px;
+  color:#ed1c24;
+}
+.section-about h5{
+  font-size:38px;
+  font-weight:bold;
+  color: #202e3b;
+}
+.section-about p{
+  font-size:18px;
+  color:#5e5e5e;
+}
+@media (max-width: 992px) {
+
+  .navbar ul {
+    display: none;
+  }
+
+  .menu {
+    display: block !important;
+  }
+
+  .main .content {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .main .content h2 {
+    font-size: 2.5rem;
+  }
+
+  .main .content p {
+    font-size: 1rem;
+  }
+
+  .links {
+    top: 70%;
+    right: 50%;
+    transform: translateX(50%);
+    text-align: center;
+  }
+
+  .section-about .row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .section-about .col-8,
+  .section-about .col-4 {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .section-about h5 {
+    font-size: 1.8rem;
+  }
+
+  .section-about p {
+    font-size: 1rem;
+    margin-top: 10px;
+  }
+}
+
+
+@media (max-width: 576px) {
+
+  .navbar {
+    padding: 10px;
+  }
+
+  .navbar .logo h2 {
+    font-size: 1.4rem;
+  }
+
+  .main {
+    height: 40vh;
+  }
+
+  .main .content h2 {
+    font-size: 1.8rem;
+  }
+
+  .main .content p {
+    font-size: 0.9rem;
+  }
+
+  .links {
+    top: 65%;
+    font-size: 0.85rem;
+  }
+
+  .section-about {
+    margin-top: 60px;
+    text-align: center;
+  }
+
+  .section-about h5 {
+    font-size: 1.5rem;
+  }
+
+  .section-about p {
+    font-size: 0.9rem;
+  }
+}
+@media(max-width){
+.main {
+    height: 40vh;
+  }
+
+  .main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .main .content {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+  }
+
+  .main .content h2 {
+    font-size: 1.8rem;
+  }
+
+  .main .content p {
+    font-size: 1rem;
+  }
+
+  .links {
+    top: 75%;
+    right: 50%;
+    transform: translateX(50%);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .section-about {
+    margin-top: 50px;
+    text-align: center;
+  }
+
+  .section-about .row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-about .col-8,
+  .section-about .col-4 {
+    width: 100%;
+    padding: 10px 15px;
+  }
+
+  .section-about h3 {
+    font-size: 1rem;
+  }
+
+  .section-about h5 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .section-about p {
+    font-size: 0.95rem;
+    margin-top: 10px;
+  }
+}
+.section-why{
+  margin-top:100px;
+  background-color:#f7f7f7;
+  padding:140px;
+}
+.section-why h5{
+  color: #ed1c24;
+  font-size:18px;
+  margin:0px 0px 20px;
+}
+.section-why h3{
+  color:#202e3b;
+  font-size:38px;
+   margin:0px 0px 20px;
+}
+.section-why p{
+   margin:0px 0px 60px;
+  font-size:18px;
+  color: #5e5e5e;
+}
+.section-why button{
+  padding:20px 40px;
+  border-style: none;
+  background-color: #eb8e05;
+}
+.section-why .card{
+  width:260px;
+  height:240px;
+  padding:20px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;   
+ 
+}
+.section-why .card span {
+  background-color:#f7f7f7;
+  border-radius:50%;
+  margin:20px;
+  padding:24px;
+}
+.section-why .card span i{
+  color:#eb8e05;
+  font-size:32px;
+}
+.section-why .card a{
+  text-decoration:none;
+  color:#202e3b;
+  font-size:22px;
+  margin:15px 0px 0px;
+  font-weight:bold;
+}
+.section-why .card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.section-why .card a:hover{
+  color:#eb8e05;
+}
+@media (max-width: 992px) {
+  .section-why {
+    padding: 60px 20px;
+  }
+
+  .section-why h3 {
+    font-size: 28px;
+  }
+
+  .section-why p {
+    font-size: 16px;
+  }
+
+  .section-why .card {
+    margin-bottom: 20px;
+  
+  }
+}
+
+@media (max-width: 576px) {
+  .section-why {
+    padding: 40px 15px;
+  }
+
+  .section-why h3 {
+    font-size: 24px;
+  }
+
+  .section-why .card span i {
+    font-size: 28px;
+  }
+
+  .section-why .card a {
+    font-size: 18px;
+  }
+}
+.section-team{
+  margin:140px 0px;
+}
+.section-team h3,h5{
+  text-align: center;
+}
+.section-team h5{
+  font-size:18px;
+  color: #ed1c24;
+}
+.section-team h3{
+  font-size:38px;
+  color:#202e3b;
+}
+.section-team img.team{
+  margin:80px;
+  width:300px;
+}
+.section-team a{
+text-decoration:none;
+}
+</style>
+</head>
+<body>
+    <div class="navbar container-fluid">
+  <div class="logo">
+    <h2>Edukator</h2>
+  </div>
+
+  <ul class="right d-none d-lg-flex">
+    <li><a href="#">Home</a></li>
+    <li><a href="About.php">About</a></li>
+    <li><a href="Courses.php">Courses</a></li>
+    <li><a href="#">Pages</a>
+      <ul class="dropdown bg-dark p-2 mt-2 rounded">
+        <li><a class="dropdown-item text-white" href="Blog.php">Blog Post</a></li>
+        <li><a class="dropdown-item text-white" href="Single.php">Blog Single</a></li>
+        <li><a class="dropdown-item text-white" href="404error.php">404 Error Page</a></li>
+      </ul>
+    </li>
+    <li><a href="Contact.php">Contact</a></li>
+
+    <div class="search">
+      <i class="fa fa-search"></i>
+      <input type="text" placeholder="Search">
+    </div>
+  </ul>
+
+  <div class="menu d-lg-none d-block">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+</div>
+
+    <div class="main">
+        <img src="https://p.w3layouts.com/demos_new/template_demo/13-07-2021/edukator-liberty-demo_Free/199581931/web/assets/images/banner3.jpg" alt="">
+        <div class="content"> 
+            <h2>About Us</h2>
+            <p>Learn Anytime, Anywhere. Accelerate Your Future.</p>
+        </div>
+        <div class="links">
+           <span><a href="index.php">Home</a> >><p>About us</p></span>
+        </div>
+    </div>
+
+    <div class="section-about container">
+        <div class="row">
+            <div class="col-8">
+                <h3>About Us</h3>
+                <h5>Improving lives through Learning. We are always inspired by the world and people around us.</h5>
+            </div>
+            <div class="col-4">
+                <p>Lorem ipsum viverra feugiat. Pellen tesque libero ut justo, ultrices in ligula. Semper at tempufddfel. Lorem ipsum dolor sit amet consectetur adipisicing elit. Non quae, fugiat consequatur voluptatem ad.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-why container-fluid">
+      <div class="row container">
+        <div class="col-lg-6 col-md-12 col-12">
+          <h5>Why Choose Us</h5>
+          <h3><b>Our Mission is to Provide a World‑class</b> Education</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Fusce eget ex fermentum, ultricies nisi ac sed, lacinia est. Quisque ut lectus consequat, venenatis eros et, sed commodo risus. Nullam sit amet laoreet elit. Suspendisse non init magnaa velit efficitur.</p>
+          <button>Read More</button>
+        </div>
+        <div class="col-lg-6 col-md-12 col-12">
+          <div class="row  align-items-stretch">
+            <div class="col-lg-6 col-md-6 col-12 mb-4">
+              <div class="card align-items-center text-align-center">
+                <span><i class="fa-solid fa-microscope"></i></span>
+                <a href="#">Group Seminars</a>
+              </div>
+            </div>
+
+              <div class="col-lg-6 col-md-6 col-12 mb-4">
+              <div class="card align-items-center text-align-center">
+                <span><i class="fa-solid fa-user-graduate"></i></span>
+                <a href="#">Trending Courses</a>
+              </div>
+            </div>
+
+              <div class="col-lg-6 col-md-6 col-12 mb-4 mt-4">
+              <div class="card align-items-center text-align-center">
+                <span><i class="fa-solid fa-school"></i></span>
+                <a href="#">Large Library</a>
+              </div>
+            </div>
+
+              <div class="col-lg-6 col-md-6 col-12 mb-4 mt-4">
+              <div class="card align-items-center text-align-center">
+                <span><i class="fa-solid fa-users"></i></span>
+                <a href="#">Expert Teachers</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-team">
+      <h5>Our Team</h5>
+      <h3><b>Meet Our</b> Teachers</h3>
+      <div class="row container">
+        <div class=" col-lg-3 col-md-6 col-12">
+          <img src="https://p.w3layouts.com/demos_new/template_demo/13-07-2021/edukator-liberty-demo_Free/199581931/web/assets/images/team1.jpg" alt="" class="team">
+          <a href="#">Lawrence Petrie</a>
+          <p>Director</p>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <img src="https://p.w3layouts.com/demos_new/template_demo/13-07-2021/edukator-liberty-demo_Free/199581931/web/assets/images/team2.jpg" alt="" class="team">
+          <a href="#">Jack Peters</a>
+          <p>Managing Director</p>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <img src="https://p.w3layouts.com/demos_new/template_demo/13-07-2021/edukator-liberty-demo_Free/199581931/web/assets/images/team3.jpg" alt="" class="team">
+          <a href="#">Anna Phillips</a>
+          <p>Teacher</p>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+          <img src="https://p.w3layouts.com/demos_new/template_demo/13-07-2021/edukator-liberty-demo_Free/199581931/web/assets/images/team4.jpg" alt="" class="team">
+          <a href="#">Roland Walker</a>
+          <p>Teacher</p>
+        </div>
+      </div>
+    </div>
+
+</body>
+</html>

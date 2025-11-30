@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0px;
+    }
+    .header{
+        box-shadow:0 0 20px rgba(0, 0, 0, 0.3);
+        padding:10px;
+    
+    }
+    .list{
+        display: flex;
+        align-items: center;
+    }
+    .list ul li{
+        display: inline-block;
+        margin-left: 10px;
+
+    }
+    .list ul li a {
+        text-decoration: none;
+        color:black;
+        font-size:14px;
+        font-weight:650;
+        position:relative;
+    }
+    .logo h2 {
+        font-family: 'Dancing Script', cursive;
+        font-weight: 700;
+    }
+    @media(max-width:1000px){
+    .logo h2{
+        left:40px;
+    }
+}
+    .list ul li span{
+        color: #e14c64;
+    }
+    .list ul li a:hover{
+        color: #e14c64;
+    }
+    .list ul li a::before{
+        content: '';
+        position: absolute;
+        bottom: 0;
+        top: 30px;
+        left: 0;
+        right: 0;
+        width: 0;
+        height: 4px;
+        background-color: #e14c64;
+        transition: all ease 1s;
+    }
+    .list ul li a:hover::before{
+        width: 100%;
+    }
+    .section-right{
+      margin-right:40px;
+    }
+    .section-right i{
+      font-size:15px;
+    }
+    .section-right a{
+        text-decoration: none;
+        text-align: center;
+        color: black;
+        font-size: 12px;
+        margin-left: 10px;
+    }
+   .submenu-box {
+      display: none;
+      width: 80%;
+      height: 70vh;
+      box-shadow: 0 8px 30px rgba(0,0,0,.8);
+      position: fixed;
+      overflow-y:auto;
+      overflow-x:hidden;
+      left: 10%;
+      top: 60px;
+      z-index: 1000;
+    }
+    .section-1 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding: 10px;
+    }
+    .section-1 ul {
+      margin: 0px;
+      padding: 0px;
+      position: relative;
+      left: 35px;
+    }
+    .section-1 ul li {
+      list-style-type: none;
+    }
+    .section-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding: 10px;
+    }
+    .section-2 ul {
+      margin: 0px;
+      padding: 0px;
+      position: relative;
+      left: 35px;
+    }
+    .section-2 ul li {
+      list-style-type: none;
+    }
+    .submenu-box.active {
+      display: block;
+    } 
+    .section-3{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+      gap:10px;
+      padding:10px;
+    }
+    .section-3 ul{
+      list-style-type:none;
+    }
+    .section-4{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:10px;
+      padding:10px;
+    }
+    .section-4 ul{
+      list-style-type:none;
+    }
+    .submenu-box.active{
+      display: block;
+    }
+    .search{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width:100%;
+      max-width:560px;
+      padding: 6px 10px;
+      border-radius:6px;
+      box-shadow:0 6px 18px rgba(15, 23, 42, 0.86);
+    }
+    .search input{
+      border:none;
+      flex:1 1 auto;
+      font-size:15px;
+      padding:6px 4px;
+      background:transparent;
+      min-width:40px;
+      outline:none;
+    }
+    @media(max-width:991px){
+      .search{
+        order:3;
+        width:100%;
+        margin-top: 10px;
+      }
+     }
+    .sidebar {
+        width: 250px;
+        height: 100vh;
+        background: #222;
+        color: #fff;
+        margin-left:-300px;
+        transition:1s;
+        position: fixed;
+        left: 0;
+        top: 0;
+        overflow-y: auto;
+        transition: 0.3s;
+        padding-top: 20px;
+        display:none;
+    }
+    .menu{
+      display: block;
+      margin-left:0px;
+      transition:1s;
+    }
+    .sidebar span{
+      font-size:15px;
+      padding: auto;
+      margin-left:20px;
+    }
+    .sidebar i{
+      font-size:20px;
+    }
+    .sidebar ul{
+      padding:0;
+      
+    }
+    .sidebar p{
+      margin-left:12px;
+    }
+    .main-menu ul li{
+      list-style-type: none;
+      margin-left:10px;
+    }
+    .arrow {
+      float: right;
+      transition: transform 0.3s;
+    }
+    .sub-menu{
+      display: none;
+      background-color: #fff;
+      color:black;
+    }
+    .sub-menu li:hover {
+      background: #555;
+    }
+    .rotate {
+  transform: rotate(90deg);
+}
+
+
+</style>
+<body>
+    <div class="container-fluid header">
+  <div class="d-flex flex-wrap justify-content-between align-items-center">
+    
+    <div class="list d-flex align-items-center">
+      <i class="fa-solid fa-bars d-block d-lg-none d-md-block d-sm-block" style="padding-right:30px; font-size:20px;" onclick="sidebar();"></i>
+      <div class="logo">
+        <h2>LimeRoad</h2>
+      </div>
+      <ul class="inner d-none d-md-none d-lg-block">
+        <li><a href="" class="nav-link" onmouseenter="showMenu('women')" onmouseleave="hideMenu()">WOMEN</a></li>
+        <li><a href="" class="nav-link" onmouseenter="showMenu('men')" onmouseleave="hideMenu()">MEN</a></li>
+        <li><a href="" class="nav-link" onmouseenter="showMenu('kids')" onmouseleave="hideMenu()">KIDS</a></li>
+        <li><a href="" class="nav-link" onmouseenter="showMenu('home')" onmouseleave="hideMenu()">HOME</a></li>
+        <li><a href="" class="nav-link"><span>OFFERS</span></a></li>
+        <li><a href="" class="nav-link"><span>VMART</span></a></li>
+      </ul>
+    </div>
+    <div class="section-right d-none d-md-none d-lg-block">
+      <div class="d-flex gap-3 text-center">
+        <a href="">
+          <i class="fa-solid fa-pen"></i><br>
+          <span>SCRAPBOOK</span>
+        </a>
+        <a href="">
+          <i class="fa-solid fa-magnifying-glass"></i><br>
+          <span>SEARCH</span>
+        </a>
+        <a href="">
+          <i class="fa-solid fa-cart-shopping"></i><br>
+          <span>CART</span>
+        </a>
+        <a href="">
+          <i class="fa-solid fa-user"></i><br>
+          <span>PROFILE</span>
+        </a>
+      </div>
+    </div>
+    <i class="fa-solid fa-bag-shopping fs-5 d-block d-lg-none d-md-block d-sm-block"></i>
+    <div class="search mt-2 w-100 d-block d-lg-none">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search anything">
+      <i class="fa-solid fa-microphone"></i>
+    </div>
+  </div>
+</div>
+      <div class="sidebar">
+        <div class="main-menu">
+        <i class="fa-solid fa-left-long" onclick="sidebar();"></i><span style="font-size:24px;">LimeRoad</span>
+        <hr>
+        <ul>
+        <p>Change Languages</p>
+        <li>हिंदी</li>
+        <hr>
+        <li>Sign in</li>
+        <hr>
+        <p>Store Activity</p>
+        <li>Kids Carnival</li>
+        <hr>
+        <p>Offers</p>
+        <li>My Orders</li><br>
+        <li>Shop</li>
+        <hr>
+        </ul>
+        <ul>
+          <p>Shop WomensWear</p>
+          <li class="menu-item">Indian & Fusion Wear<span class="arrow">▶</span>
+            <ul class="sub-menu">
+              <li>Ethnic sets</li>
+              <li>Kurta Kurtis</li>
+              <li>Wollen Kurtas</li>
+              <li>Sarees</li>
+              <li>Suits & Dress Material</li>
+              <li>Blouses</li>
+              <li>Dupattas</li>
+              <li>lahenga</li>
+              <li>Bottom Wear</li>
+              <li>Ethenic Bottom wear</li>
+              <li>Ethenic Dresses</li>
+              <li>Ethenic Gowns</li>
+              <li>Ethenic Surgs & Jackets</li>
+              <li>Cloaks & Abaya</li>
+            </ul>
+          </li>
+          <li>Western Wear</li>
+          <li>Lingeric & Sleepwear</li>
+          <li>FootWear</li>
+          <li>Bags</li>
+          <li>Winter Wear</li>
+          <li>Accessories</li>
+        </ul>
+        <hr>
+        </div>
+      </div>
+
+    <div class="submenu-box" id="submenu-women" onmouseenter="keepMenu()" onmouseleave="hideMenu()">
+      <div class="section-1">
+       <div class="section-1-1">
+              <ul>
+                <h6>Ethenic Wear</h6>
+                  <li><a class="dropdown-item" href="">Kurta kurtis</a></li> 
+                  <li><a class="dropdown-item" href="">sarees</a></li>
+                  <li><a class="dropdown-item" href="">ethnic sets</a></li>
+                  <li><a class="dropdown-item" href="">Ethnic Co Ord Sets</a></li>
+                  <li><a class="dropdown-item" href="">Lehengas And Blouse</a></li>
+                  <li><a class="dropdown-item" href="">Ethnic Dresses</a></li>
+                  <li><a class="dropdown-item" href="">skirts</a></li>
+                  <li><a class="dropdown-item" href="">Leggings, Salwar & Churidaar</a></li>
+                  <li><a class="dropdown-item" href="">Shawls & Dupattas</a></li>
+                  <li><a class="dropdown-item" href="">Tapered Pants</a></li>
+                  <li><a class="dropdown-item" href="">Unstitched & Semi Stitched Suits</a></li>
+              </ul>
+       </div>
+       <div class="section-1-2">
+                 <ul>
+                  <h6>Western wear</h6>
+                      <li><a class="dropdown-item" href="">dresses</a></li>
+                      <li><a class="dropdown-item" href="">tops</a></li>
+                      <li><a class="dropdown-item" href="">tunics</a></li>
+                      <li><a class="dropdown-item" href="">t-shirts</a></li>
+                      <li><a class="dropdown-item" href="">jeans & jeggings</a></li>
+                      <li><a class="dropdown-item" href="">trousers</a></li>
+                      <li><a class="dropdown-item" href="">Co Ord Set</a></li>
+                      <li><a class="dropdown-item" href="">shirts</a></li>
+                      <li><a class="dropdown-item" href="">jumpsuits</a></li>
+                      <li><a class="dropdown-item" href="">shorts</a></li>
+                      <li><a class="dropdown-item" href="">Kaftans</a></li>
+                      <li><a class="dropdown-item" href="">shrugs</a></li>
+                      <li><a class="dropdown-item" href="">Cargos</a></li>
+                      <li><a class="dropdown-item" href="">joggers</a></li>
+                      <li><a class="dropdown-item" href="">Shackets</a></li>
+                      <li><a class="dropdown-item" href="">Sweaters & Sweatshirts</a></li>
+                      <li><a class="dropdown-item" href="">Jackets, Blazers & Coats</a></li>
+                      <li><a class="dropdown-item" href="">Mufflers,Gloves & Caps</a></li>
+                      <li><a class="dropdown-item" href="">Stoles</a></li>
+                 </ul> 
+       </div>
+       <div class="section-1-3">
+                  <h6>Sports & Activewear</h6>
+                  <ul class="list-unstyled">
+                      <li><a class="dropdown-item" href="">Swim Wear</a></li>
+                      <li><a class="dropdown-item" href="">Tights</a></li>
+                      <li><a class="dropdown-item" href="">track pants</a></li>
+                      <li><a class="dropdown-item" href="">Sports Bra</a></li>
+                    </ul>
+                  <h6>lingerie & sleepwear</h6>
+                  <ul class="list-unstyled">
+                      <li><a class="dropdown-item" href="">Bra</a></li>
+                      <li><a class="dropdown-item" href="">Panties</a></li>
+                      <li><a class="dropdown-item" href="">lingerie sets</a></li>
+                      <li><a class="dropdown-item" href="">Sleepwear & Loungewear</a></li>
+                      <li><a class="dropdown-item" href="">Shape Wear</a></li>
+                      <li><a class="dropdown-item" href="">Camisoles & Thermals</a></li>
+                  </ul>
+                  <h6>Western Wear Pluss Size</h6>
+                  <ul class="list-unstyled">
+                      <li><a class="dropdown-item" href="">dresses</a></li>
+                      <li><a class="dropdown-item" href="">tops</a></li>
+                      <li><a class="dropdown-item" href="">Co Ords</a></li>
+                      <li><a class="dropdown-item" href="">t-shirt</a></li>
+                  </ul>
+       </div>
+       <div class="section-1-4">
+            <h6>Jewellery</h6>
+                  <ul class="list-unstyled">
+                        <li><a class="dropdown-item" href="">imitation jewellery</a></li>
+                        <li><a class="dropdown-item" href="">earrings</a></li>
+                        <li><a class="dropdown-item" href="">Necklace & Pendants</a></li>
+                        <li><a class="dropdown-item" href="">Rings, Bangles & Bracelets</a></li>
+                  </ul>
+            <h6>Footwear</h6>
+                  <ul class="list-unstyled">
+                        <li><a class="dropdown-item" href="">flats</a></li>
+                        <li><a class="dropdown-item" href="">heels</a></li>
+                        <li><a class="dropdown-item" href="">casual shoes</a></li>
+                        <li><a class="dropdown-item" href="">flip flops</a></li>
+                        <li><a class="dropdown-item" href="">Sport Shoes & Sneakers</a></li>
+                        <li><a class="dropdown-item" href="">boots</a></li>
+                    </ul>
+            <h6>Electronics</h6>
+                    <ul class="list-unstyled">
+                        <li><a class="dropdown-item" href="">Smart Watches</a></li>
+                        <li><a class="dropdown-item" href="">Bluetooth Speaker</a></li>
+                        <li><a class="dropdown-item" href="">Earbuds</a></li>
+                        <li><a class="dropdown-item" href="">Bluethooth Neckband</a></li>
+                    </ul>
+       </div>
+       <div class="section-1-5">
+                <ul>
+                  <h6>Brands</h6>
+                  <li><a class="dropdown-item" href="">3Buddy Fashion</a></li>  
+                  <li><a class="dropdown-item" href="">Anubhutte</a></li>
+                  <li><a class="dropdown-item" href="">Aurelia</a></li>
+                  <li><a class="dropdown-item" href="">Azira</a></li>
+                  <li><a class="dropdown-item" href="">Baggit</a></li>
+                  <li><a class="dropdown-item" href="">Clovia</a></li>
+                  <li><a class="dropdown-item" href="">Cottinfab</a></li>
+                  <li><a class="dropdown-item" href="">Drape and Dazzle</a></li>
+                  <li><a class="dropdown-item" href="">Globus</a></li>
+                  <li><a class="dropdown-item" href="">Hive91</a></li>
+                  <li><a class="dropdown-item" href="">IUGA</a></li>
+                  <li><a class="dropdown-item" href="">MELON - By PlusS</a></li>
+                  <li><a class="dropdown-item" href="">Mojilaa</a></li>
+                  <li><a class="dropdown-item" href="">Moomaya</a></li>
+                  <li><a class="dropdown-item" href="">Oxolloxo</a></li>
+                  <li><a class="dropdown-item" href="">Readiprint</a></li>
+                  <li><a class="dropdown-item" href="">SOCH</a></li>
+                  <li><a class="dropdown-item" href="">Styli</a></li>
+                </ul>
+       </div>
+      </div>
+    </div>
+
+    <div class="submenu-box" id="submenu-men" onmouseenter="keepMenu()" onmouseleave="hideMenu()">
+      <div class="section-2">
+        <div class="section-2-1">
+            <h6>Top Wear</h6>
+            <ul>
+                            <li><a class="dropdown-item" href="">casual shirts</a></li>
+                            <li><a class="dropdown-item" href="">Co Ord Set</a></li>
+                            <li><a class="dropdown-item" href="">formal shirts</a></li>
+                            <li><a class="dropdown-item" href="">Polo T Shirts</a></li>
+                            <li><a class="dropdown-item" href="">Suits & Blazers</a></li>
+                            <li><a class="dropdown-item" href="">t-shirts</a></li>
+                            <li><a class="dropdown-item" href="">Oversized T Shirts</a></li>
+                        </ul>
+                        <h6>bottom wear</h6>
+                        <ul>
+                            <li><a class="dropdown-item" href="">Cargos</a></li>
+                            <li><a class="dropdown-item" href="">casual trousers</a></li>
+                            <li><a class="dropdown-item" href="">formal trousers</a></li>
+                            <li><a class="dropdown-item" href="">jeans</a></li>
+                            <li><a class="dropdown-item" href="">joggers</a></li>
+                            <li><a class="dropdown-item" href="">Shorts & Three Fourth</a></li>
+                        </ul>
+        </div>
+        <div class="section-2-2">
+          <ul>
+            <h6>Boys</h6>
+                        <li><a class="dropdown-item" href="">t-shirts</a></li>
+                        <li><a class="dropdown-item" href="">shirts</a></li>
+                        <li><a class="dropdown-item" href="">bottom wear</a></li>
+                        <li><a class="dropdown-item" href="">ethnic wear</a></li>
+                        <li><a class="dropdown-item" href="">Sweater & Sweatshirt</a></li>
+                        <li><a class="dropdown-item" href="">Coats & Jackets</a></li>
+                        <li><a class="dropdown-item" href="">Innerwear & Nightwear</a></li>
+                        <li><a class="dropdown-item" href="">twin sets & dungrees</a></li>
+                        <li><a class="dropdown-item" href="">Suit Sets</a></li>
+                        <li><a class="dropdown-item" href="">Co Ord Set</a></li>
+                    </ul>
+                    <h6>Shop by age boys</h6>
+                    <ul>
+                        <li><a class="dropdown-item" href="">0-2 Years</a></li>
+                        <li><a class="dropdown-item" href="">2-6 Years</a></li>
+                        <li><a class="dropdown-item" href="">6-12 Years</a></li>
+                        <li><a class="dropdown-item" href="">12-16 Years</a></li>
+                    </ul>
+                    <h6>winter wear</h6>
+                    <ul>
+                        <li><a class="dropdown-item" href="">sweatshirts</a></li>
+                        <li><a class="dropdown-item" href="">Sweater & Cardigans</a></li>
+                        <li><a class="dropdown-item" href="">Jackets & Coat</a></li>
+                    </ul>
+        </div>
+        <div class="section-2-3">
+          <h6>Ethenic Wear</h6>
+                        <ul>
+                            <li><a class="dropdown-item" href="">Ethnic wear sets</a></li>
+                            <li><a class="dropdown-item" href="">Ethnic bottom wear</a></li>
+                            <li><a class="dropdown-item" href="">Kurtas</a></li>
+                            <li><a class="dropdown-item" href="">Nehru Jackets</a></li>
+                            <li><a class="dropdown-item" href="">Waist Coat</a></li>
+                        </ul>
+                        <h6>Sports wear</h6>
+                        <ul>
+                            <li><a class="dropdown-item" href="">Shorts</a></li>
+                            <li><a class="dropdown-item" href="">t-shirts</a></li>
+                            <li><a class="dropdown-item" href="">Track pants</a></li>
+                            <li><a class="dropdown-item" href="">track suits</a></li>
+                        </ul>
+                        <h6>Plus Size</h6>
+                        <ul>
+                            <li><a class="dropdown-item" href=""></a>bottom wear</li>
+                            <li><a class="dropdown-item" href=""></a>Inner Wear</li>
+                            <li><a class="dropdown-item" href=""></a>top wear</li>
+                        </ul>
+        </div>
+        <div class="section-2-4">
+          <h6>Footwear</h6>
+                        <ul>
+                            <li><a class="dropdown-item" href="">casual shoes</a></li>
+                            <li><a class="dropdown-item" href="">formal shoes</a></li>
+                            <li><a class="dropdown-item" href="">jutis and mojaris</a></li>
+                            <li><a class="dropdown-item" href="">Slippers & Sandals</a></li>
+                        </ul>
+                        <h6>Winter wear</h6>
+                        <ul class="list-unstyled">
+                            <li><a class="dropdown-item" href="">gloves</a></li>
+                            <li><a class="dropdown-item" href="">jackets</a></li>
+                            <li><a class="dropdown-item" href="">Shackets</a></li>
+                            <li><a class="dropdown-item" href="">Shawls & Mufflers</a></li>
+                            <li><a class="dropdown-item" href="">Sweaters</a></li>
+                            <li><a class="dropdown-item" href="">sweatshirts</a></li>
+                            <li><a class="dropdown-item" href="">thermals</a></li>
+                            <li><a class="dropdown-item" href="">Accessories Combos</a></li>
+                        </ul>
+        </div>
+        <div class="section-2-5">
+                  <h6>Brands</h6>
+                  <ul>
+                  <li><a class="dropdown-item" href="">Action Milano</a></li>  
+                  <li><a class="dropdown-item" href="">AD By Arvind</a></li>
+                  <li><a class="dropdown-item" href="">AUSK</a></li>
+                  <li><a class="dropdown-item" href="">BENTOKE</a></li>
+                  <li><a class="dropdown-item" href="">Baggit</a></li>
+                  <li><a class="dropdown-item" href="">CAMEY</a></li>
+                  <li><a class="dropdown-item" href="">Classic Polo</a></li>
+                  <li><a class="dropdown-item" href="">CRIMSOUNE CLUB</a></li>
+                  <li><a class="dropdown-item" href="">HangUp</a></li>
+                  <li><a class="dropdown-item" href="">Hive91</a></li>
+                  <li><a class="dropdown-item" href="">Duke</a></li>
+                  <li><a class="dropdown-item" href="">ONE SKY</a></li>
+                  <li><a class="dropdown-item" href="">HUETRAP</a></li>
+                  <li><a class="dropdown-item" href="">Jompers</a></li>
+                  <li><a class="dropdown-item" href="">Oxolloxo</a></li>
+                  <li><a class="dropdown-item" href="">Readiprint</a></li>
+                  <li><a class="dropdown-item" href="">STARFOX</a></li>
+                  <li><a class="dropdown-item" href="">SHOWOFF</a></li>
+                  </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="submenu-box" id="submenu-kids" onmouseenter="keepMenu()" onmouseleave="hideMenu()">
+        <div class="section-3">
+          <div class="section-3-1">
+            <ul>
+              <h6>Boys</h6>
+              <li><a class="dropdown-item" href="">t-shirts</a></li>
+              <li><a class="dropdown-item" href="">shirts</a></li>
+              <li><a class="dropdown-item" href="">bottom wear</a></li>
+              <li><a class="dropdown-item" href="">ethnic wear</a></li>
+              <li><a class="dropdown-item" href="">Sweater & Sweatshirt</a></li>
+              <li><a class="dropdown-item" href="">Coats & Jackets</a></li>
+              <li><a class="dropdown-item" href="">Innerwear & Nightwear</a></li>
+              <li><a class="dropdown-item" href="">twin sets & dungrees</a></li>
+              <li><a class="dropdown-item" href="">Suit Sets</a></li>
+              <li><a class="dropdown-item" href="">Co Ord Set</a></li>
+            </ul>
+            
+            <ul>
+              <h6>Shop by age boys</h6>
+              <li><a class="dropdown-item" href="">0-2 Years</a></li>
+              <li><a class="dropdown-item" href="">2-6 Years</a></li>
+              <li><a class="dropdown-item" href="">6-12 Years</a></li>
+              <li><a class="dropdown-item" href="">12-16 Years</a></li>
+            </ul>
+            
+            <ul>
+              <h6>winter wear</h6>
+             <li><a class="dropdown-item" href="">sweatshirts</a></li>
+              <li><a class="dropdown-item" href="">Sweater & Cardigans</a></li>
+              <li><a class="dropdown-item" href="">Jackets & Coat</a></li>
+            </ul>
+          </div>
+          <div class="section-3-2">
+            <ul>
+              <h6>Girls</h6>
+              <li><a class="dropdown-item" href="">dresses & frocks</a></li>
+              <li><a class="dropdown-item" href="">tees & tops</a></li>
+              <li><a class="dropdown-item" href="">bottom wear</a></li>
+              <li><a class="dropdown-item" href="">ethnic wear</a></li>
+              <li><a class="dropdown-item" href="">Sweater,Sweatshirts & Cardigans</a></li>
+              <li><a class="dropdown-item" href="">Coats & Jackets</a></li>
+              <li><a class="dropdown-item" href="">twin sets & jump suits</a></li>
+              <li><a class="dropdown-item" href="">Innerwear & Nightwear</a></li>
+              <li><a class="dropdown-item" href="">leggings</a></li>
+              <li><a class="dropdown-item" href="">Party Gowns</a></li>
+              <li><a class="dropdown-item" href="">Girls Panty</a></li>
+            </ul>
+            <ul>
+              <h6>Shop by age girls</h6>
+              <li><a class="dropdown-item" href="">0-2 Years</a></li>
+              <li><a class="dropdown-item" href="">2-6 Years</a></li>
+              <li><a class="dropdown-item" href="">6-12 Years</a></li>
+              <li><a class="dropdown-item" href="">12-16 Years</a></li>
+            </ul>
+          </div>
+          <div class="section-3-3">
+            <ul>
+              <h6>Footwear</h6>
+              <li><a class="dropdown-item" href="">Sandals & Floaters</a></li>
+              <li><a class="dropdown-item" href="">casual shoes</a></li>
+              <li><a class="dropdown-item" href="">sports shoes</a></li>
+              <li><a class="dropdown-item" href="">formal shoes</a></li>
+            </ul>
+            <ul>
+              <h6>Accessories</h6>
+              <li><a class="dropdown-item" href="">socks</a></li>
+              <li><a class="dropdown-item" href="">Cap</a></li>
+              <li><a class="dropdown-item" href="">sunglasses</a></li>
+              <li><a class="dropdown-item" href="">Bag</a></li>
+            </ul>
+            <ul>
+              <h6>Bed & bath</h6>
+              <li><a class="dropdown-item" href="">Bedsheet</a></li>
+              <li><a class="dropdown-item" href="">Mat</a></li>
+              <li><a class="dropdown-item" href="">Blanket</a></li>
+              <li><a class="dropdown-item" href="">Curtain</a></li>
+            </ul>
+            <ul>
+              <h6>Infants</h6>
+              <li><a class="dropdown-item" href="">Onesizes & Rompers</a></li>
+              <li><a class="dropdown-item" href="">Frocks</a></li>
+              <li><a class="dropdown-item" href="">Blanket</a></li>
+            </ul>
+          </div>
+          <div class="section-3-4">
+            <ul>
+              <h6>Brands</h6>
+              <li><a class="dropdown-item" href="">Eavan</a></li>
+              <li><a class="dropdown-item" href="">Under Fourteen Only</a></li>
+              <li><a class="dropdown-item" href="">BEING NAUGHTY</a></li>
+              <li><a class="dropdown-item" href="">Fashion Dream</a></li>
+              <li><a class="dropdown-item" href="">MoMaa</a></li>
+              <li><a class="dropdown-item" href="">Polka Tots</a></li>
+              <li><a class="dropdown-item" href="">U.S. Polo Assn. Kids</a></li>
+              <li><a class="dropdown-item" href="">TALES & STORIES</a></li>
+              <li><a class="dropdown-item" href="">NeuVin</a></li>
+            </ul>
+          </div>   
+          </div>
+    </div>
+
+    <div class="submenu-box" id="submenu-home" onmouseenter="keepMenu()" onmouseleave="hideMenu()">
+      <div class="section-4">
+        <div class="section-4-1">
+          <ul>
+            <h6>Bed Linen & Furnishing</h6>
+            <li><a class="dropdown-item" href="">bed sheet sets</a></li>
+            <li><a class="dropdown-item" href="">quilts & comforters</a></li>
+            <li><a class="dropdown-item" href="">blankets</a></li>
+            <li><a class="dropdown-item" href="">bed covers</a></li>
+            <li><a class="dropdown-item" href="">pillow covers</a></li>
+            <li><a class="dropdown-item" href="">curtains</a></li>
+          </ul>
+        </div>
+        <div class="section-4-2">
+            <ul>
+            <h6>Bath</h6>
+            <li><a class="dropdown-item" href="">Towels</a></li>
+            <li><a class="dropdown-item" href="">bath mats</a></li>
+            <li><a class="dropdown-item" href="">shower curtains</a></li>
+          </ul>
+        </div>
+        <div class="section-4-3">
+            <ul>
+            <h6>Brands</h6>
+            <li><a class="dropdown-item" href="">Bella Casa</a></li>
+            <li><a class="dropdown-item" href="">Cortina</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+     let activeMenu = null;
+    let timer;
+
+    function showMenu(type) {
+      clearTimeout(timer);
+
+      document.querySelectorAll(".submenu-box").forEach(box => {
+        box.classList.remove("active");
+      });
+
+      activeMenu = document.getElementById("submenu-" + type);
+      if (activeMenu) {
+        activeMenu.classList.add("active");
+      }
+    }
+
+    function keepMenu() {
+      clearTimeout(timer);
+    }
+
+    function hideMenu() {
+      timer = setTimeout(() => {
+        if (activeMenu) activeMenu.classList.remove("active");
+      }, 300);
+    }
+    function sidebar(){
+     var a = document.querySelector(".sidebar");
+     a.classList.toggle("menu");
+
+    }
+
+    const menuItems = document.querySelectorAll(".menu-item");
+
+menuItems.forEach(item => {
+  item.addEventListener("click", () => {
+    let submenu = item.querySelector(".sub-menu");
+    let arrow = item.querySelector(".arrow");
+
+    // toggle submenu
+    if (submenu.style.display === "block") {
+      submenu.style.display = "none";
+    } else {
+      submenu.style.display = "block";
+    }
+
+    // toggle arrow rotation
+    arrow.classList.toggle("rotate");
+  });
+});
+
+    </script>
+</body>
+</html>

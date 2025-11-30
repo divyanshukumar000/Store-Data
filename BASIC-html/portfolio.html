@@ -1,0 +1,534 @@
+<!-- Save as index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Your Name</title>
+  <meta name="description" content="Graphic Designer Portfolio" />
+  <style>
+    /* -------------------------
+       Reset & Base
+       ------------------------- */
+    :root{
+      --accent:#ff7a18;
+      --accent-2:#ffb347;
+      --bg:#0f1720;
+      --card:#0f1726;
+      --muted:#97a0aa;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxw:1200px;
+      --ease: cubic-bezier(.2,.9,.3,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,#041021 0%, #071428 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%;height:auto;border-radius:10px}
+
+    /* -------------------------
+       Container & Utilities
+       ------------------------- */
+    .container{
+      width:90%;
+      max-width:var(--maxw);
+      margin:0 auto;
+    }
+    .row{display:flex;gap:24px;flex-wrap:wrap}
+    .center{text-align:center}
+    .btn{
+      display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#081018;font-weight:600;border:none;cursor:pointer;transition:transform .18s var(--ease);
+    }
+    .btn:hover{transform:translateY(-3px)}
+    h1{font-size:2.4rem;letter-spacing:-0.02em}
+    h2{font-size:1.6rem}
+    p.lead{color:var(--muted);max-width:60ch;margin:.5rem auto 0}
+
+    /* -------------------------
+       NAVBAR (sticky)
+       ------------------------- */
+    header{
+      position:sticky;top:0;z-index:999;
+      backdrop-filter: blur(6px);
+      background:linear-gradient(180deg, rgba(5,9,12,0.55), rgba(5,9,12,0.35));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    nav.container{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#071018;
+    }
+    .menu{display:flex;gap:18px;align-items:center}
+    .menu a{color:var(--muted);font-weight:600;padding:8px 10px;border-radius:8px;transition:all .18s var(--ease)}
+    .menu a:hover{color:#fff;background:var(--glass)}
+    .menu a.active{color:#fff;background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))}
+
+    /* -------------------------
+       HERO
+       ------------------------- */
+    .hero{
+      min-height:78vh;display:flex;align-items:center;justify-content:center;padding:80px 0;
+      background-image:linear-gradient(180deg, rgba(6,10,14,0.2), rgba(6,10,14,0.4)), url('https://picsum.photos/1600/900?grayscale&blur=1');
+      background-size:cover;background-position:center;
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:36px;border-radius:20px;max-width:1100px;width:100%;box-shadow:0 12px 40px rgba(2,6,10,0.6);
+      display:grid;grid-template-columns: 1fr 420px;gap:28px;align-items:center;
+    }
+    .hero-left{padding:6px}
+    .hero .tag{display:inline-block;background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;color:var(--accent-2);font-weight:700;margin-bottom:12px}
+    .hero-left h1{font-size:2.6rem;margin-bottom:8px}
+    .hero-left p{color:var(--muted);margin-bottom:16px}
+    .hero-cta{display:flex;gap:12px;align-items:center}
+    .hero-right img{border-radius:14px;box-shadow:0 10px 30px rgba(2,6,10,0.6);width:100%;height:100%;object-fit:cover}
+
+    /* -------------------------
+       SECTIONS
+       ------------------------- */
+    section{padding:72px 0}
+    .section-title{margin-bottom:18px;text-align:center}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,0.018), rgba(255,255,255,0.01));
+      border-radius:14px;padding:20px;border:1px solid rgba(255,255,255,0.03);
+      transition:transform .28s var(--ease),box-shadow .28s var(--ease);
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,10,0.6)}
+
+    /* Services */
+    .service h3{color:var(--accent-2);margin-bottom:8px}
+    .service p{color:var(--muted)}
+
+    /* Portfolio controls */
+    .filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+    .filters button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 14px;border-radius:999px;color:var(--muted);cursor:pointer}
+    .filters button.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071018;border:none}
+
+    /* Portfolio grid */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:stretch}
+    .portfolio-item{overflow:hidden;border-radius:12px;position:relative}
+    .portfolio-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+    .portfolio-item:hover img{transform:scale(1.06)}
+    .overlay{
+      position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.35));
+      display:flex;align-items:flex-end;padding:14px;color:#fff;gap:8px
+    }
+    .meta{font-weight:700;font-size:0.98rem}
+
+    /* LIGHTBOX */
+    .lightbox{
+      position:fixed;inset:0;background:rgba(3,6,10,0.7);display:none;align-items:center;justify-content:center;padding:24px;z-index:2000;
+    }
+    .lightbox.show{display:flex}
+    .lightbox-content{max-width:1100px;width:100%;border-radius:12px;overflow:hidden;background:#071018}
+    .lightbox img{width:100%;display:block}
+    .lightbox .info{padding:16px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+    .close-btn{background:transparent;border:none;color:#fff;font-weight:700;padding:8px 12px;cursor:pointer}
+
+    /* Testimonials */
+    .testimonial{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;color:var(--muted)}
+
+    /* Contact */
+    .contact-form input,.contact-form textarea{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#e6eef6
+    }
+
+    /* Footer */
+    footer{padding:36px 0;background:transparent;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:30px;text-align:center}
+
+    /* -------------------------
+       Responsiveness
+       ------------------------- */
+    @media(max-width:1000px){
+      .hero-card{grid-template-columns:1fr 320px}
+    }
+    @media(max-width:800px){
+      .hero-card{grid-template-columns:1fr}
+      .menu{display:none}
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:480px){
+      h1{font-size:1.6rem}
+      .hero-left h1{font-size:1.8rem}
+      .grid-4,.grid-3{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo">RK</div>
+        <div>
+          <div style="font-weight:700">Rohit Kumar</div>
+          <div style="font-size:12px;color:var(--muted)">Graphic Designer</div>
+        </div>
+      </div>
+
+      <div class="menu" role="menubar" aria-label="Primary">
+        <a href="#home" class="navlink active">Home</a>
+        <a href="#about" class="navlink">About</a>
+        <a href="#services" class="navlink">Services</a>
+        <a href="#portfolio" class="navlink">Portfolio</a>
+        <a href="#contact" class="navlink">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-card" role="region" aria-label="Hero">
+        <div class="hero-left">
+          <div class="tag">Graphic Designer</div>
+          <h1>Crafting bold brand identities & visuals</h1>
+          <p class="lead">I design logos, branding systems and marketing visuals that help businesses communicate clearly and look outstanding.</p>
+
+          <div style="margin-top:18px" class="hero-cta">
+            <a class="btn" href="#portfolio">View Work</a>
+            <a class="btn" href="#contact" style="background:transparent;color:var(--accent);border:1px solid rgba(255,255,255,0.04)">Hire Me</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <img src="https://picsum.photos/640/480?random=10" alt="Designer showcase">
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+      <div class="section-title">
+        <h2>About Me</h2>
+        <p class="lead">I’m Rohit — a graphic designer focused on brand & visual systems. I craft logos, social visuals and print designs that tell a story.</p>
+      </div>
+
+      <div class="row" style="margin-top:22px">
+        <div style="flex:1" class="card">
+          <h3 style="margin-bottom:8px">Experience</h3>
+          <p style="color:var(--muted)">3+ years designing for startups and agencies — branding, marketing creatives and UI concepts.</p>
+        </div>
+        <div style="width:320px" class="card">
+          <h3 style="margin-bottom:8px">Contact</h3>
+          <p style="color:var(--muted)">hello@example.com<br/>+91 98XXXXYYYY</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" style="border-top:1px solid rgba(255,255,255,0.02)">
+      <div class="container section-title">
+        <h2>Services</h2>
+        <p class="lead">What I offer — from logos to full brand identities and digital graphics.</p>
+      </div>
+
+      <div class="container" style="margin-top:18px">
+        <div class="grid-4">
+          <div class="card service">
+            <h3>Logo & Identity</h3>
+            <p class="muted">Concept, logotype, variations and brand guidelines.</p>
+          </div>
+          <div class="card service">
+            <h3>Branding</h3>
+            <p class="muted">Color systems, typography, and visual language.</p>
+          </div>
+          <div class="card service">
+            <h3>Social Media</h3>
+            <p class="muted">Templates and on-brand visuals for posts & stories.</p>
+          </div>
+          <div class="card service">
+            <h3>Print Design</h3>
+            <p class="muted">Posters, flyers, packaging and business collaterals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" style="border-top:1px solid rgba(255,255,255,0.02)">
+      <div class="container section-title">
+        <h2>Portfolio</h2>
+        <p class="lead">Selected projects — click to open preview and read short notes.</p>
+      </div>
+
+      <div class="container" style="margin-top:18px">
+        <div class="filters" role="toolbar" aria-label="Filter portfolio">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="logo">Logos</button>
+          <button class="filter-btn" data-filter="branding">Branding</button>
+          <button class="filter-btn" data-filter="social">Social</button>
+          <button class="filter-btn" data-filter="ui">UI/UX</button>
+        </div>
+
+        <div class="portfolio-grid" id="grid">
+          <!-- Each item has data-category and data-title & data-desc -->
+          <div class="portfolio-item card" data-category="branding" data-title="Cafe Brand" data-desc="Full identity for a boutique cafe.">
+            <img src="https://picsum.photos/520/360?random=21" alt="Cafe Brand">
+            <div class="overlay"><div class="meta">Cafe Brand — Branding</div></div>
+          </div>
+
+          <div class="portfolio-item card" data-category="logo" data-title="Leaf Logo" data-desc="Minimal leaf logotype for eco brand.">
+            <img src="https://picsum.photos/520/360?random=22" alt="Leaf Logo">
+            <div class="overlay"><div class="meta">Leaf Logo — Logo</div></div>
+          </div>
+
+          <div class="portfolio-item card" data-category="ui" data-title="Fintech UI" data-desc="Dashboard concept for fintech app.">
+            <img src="https://picsum.photos/520/360?random=23" alt="Fintech UI">
+            <div class="overlay"><div class="meta">Fintech UI — UI/UX</div></div>
+          </div>
+
+          <div class="portfolio-item card" data-category="social" data-title="Food Social Kit" data-desc="Instagram carousel & story templates.">
+            <img src="https://picsum.photos/520/360?random=24" alt="Food Social Kit">
+            <div class="overlay"><div class="meta">Social Kit — Social</div></div>
+          </div>
+
+          <div class="portfolio-item card" data-category="branding" data-title="Startup Identity" data-desc="Name & visual identity for startup.">
+            <img src="https://picsum.photos/520/360?random=25" alt="Startup Identity">
+            <div class="overlay"><div class="meta">Startup Identity — Branding</div></div>
+          </div>
+
+          <div class="portfolio-item card" data-category="logo" data-title="Marks Logo" data-desc="Geometric mark for product line.">
+            <img src="https://picsum.photos/520/360?random=26" alt="Marks Logo">
+            <div class="overlay"><div class="meta">Marks Logo — Logo</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX (hidden by default) -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+      <div class="lightbox-content" role="dialog" aria-modal="true">
+        <img id="lightbox-img" src="" alt="Preview">
+        <div class="info">
+          <div id="lightbox-meta" style="color:#c9d6df"></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="close-btn" id="prevBtn">◀</button>
+            <button class="close-btn" id="nextBtn">▶</button>
+            <button class="close-btn" id="closeBtn">Close ✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="container section-title">
+        <h2>Testimonials</h2>
+        <p class="lead">Clients talk — short quotes from people I've worked with.</p>
+      </div>
+
+      <div class="container" style="margin-top:18px">
+        <div class="grid-3">
+          <div class="testimonial card">"Rohit produced a standout brand for our cafe. Quick and thoughtful." — Priya</div>
+          <div class="testimonial card">"Professional, creative and fast turnaround." — Akash</div>
+          <div class="testimonial card">"The social kits increased our engagement a lot." — Meera</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="border-top:1px solid rgba(255,255,255,0.02)">
+      <div class="container section-title">
+        <h2>Contact</h2>
+        <p class="lead">Let's talk — available for freelance and full-time opportunities.</p>
+      </div>
+
+      <div class="container" style="margin-top:18px;max-width:900px">
+        <form id="contactForm" class="contact-form">
+          <div class="row" style="gap:12px">
+            <input type="text" id="name" placeholder="Your name" required style="flex:1" />
+            <input type="email" id="email" placeholder="Email" required style="flex:1" />
+          </div>
+          <textarea id="message" rows="6" placeholder="How can I help?" required style="margin-top:12px"></textarea>
+          <div style="margin-top:12px;text-align:right">
+            <button class="btn" type="submit">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:8px">© <span id="year"></span> Rohit Kumar — Graphic Designer</div>
+      <div style="color:var(--muted);font-size:14px">Behance • Dribbble • Instagram • LinkedIn</div>
+    </div>
+  </footer>
+
+  <!-- -------------------------
+       JavaScript: Interaction
+       ------------------------- -->
+  <script>
+    // --- Utilities ---
+    const qs = s => document.querySelector(s);
+    const qsa = s => Array.from(document.querySelectorAll(s));
+
+    // Active nav on click & smooth scroll
+    qsa('.navlink').forEach(a => {
+      a.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        const id = a.getAttribute('href');
+        document.querySelector(id).scrollIntoView({behavior:'smooth',block:'start'});
+        qsa('.navlink').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+
+    // Update footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // --- Portfolio Filter ---
+    const filterButtons = qsa('.filter-btn');
+    const items = qsa('.portfolio-item');
+
+    function setActiveFilter(btn){
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const f = btn.dataset.filter;
+        setActiveFilter(btn);
+        items.forEach(it => {
+          const cat = it.dataset.category;
+          if(f === 'all' || cat === f) {
+            it.style.display = '';
+            // simple fade-in
+            it.style.opacity = 0;
+            setTimeout(()=> it.style.opacity = 1, 10);
+          } else {
+            it.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // --- Lightbox (open on click) ---
+    const lightbox = qs('#lightbox');
+    const lbImg = qs('#lightbox-img');
+    const lbMeta = qs('#lightbox-meta');
+    let visibleIndex = -1;
+    let visibleItems = [];
+
+    function refreshVisibleItems(){
+      // consider only currently displayed items
+      visibleItems = items.filter(it => it.style.display !== 'none');
+    }
+
+    function openLightbox(index){
+      refreshVisibleItems();
+      if(visibleItems.length === 0) return;
+      visibleIndex = index;
+      const node = visibleItems[visibleIndex];
+      const imgEl = node.querySelector('img');
+      lbImg.src = imgEl.src;
+      lbImg.alt = imgEl.alt || '';
+      lbMeta.textContent = node.dataset.title + " — " + node.dataset.desc;
+      lightbox.classList.add('show');
+      lightbox.setAttribute('aria-hidden','false');
+    }
+
+    function closeLightbox(){
+      lightbox.classList.remove('show');
+      lightbox.setAttribute('aria-hidden','true');
+      visibleIndex = -1;
+    }
+
+    // populate click handlers
+    items.forEach((it, idx) => {
+      it.addEventListener('click', () => {
+        refreshVisibleItems();
+        // find index among visibleItems
+        const vIndex = visibleItems.indexOf(it);
+        if(vIndex >= 0) openLightbox(vIndex);
+      });
+    });
+
+    // lightbox nav
+    qs('#closeBtn').addEventListener('click', closeLightbox);
+    qs('#prevBtn').addEventListener('click', () => {
+      if(visibleItems.length === 0) return;
+      visibleIndex = (visibleIndex - 1 + visibleItems.length) % visibleItems.length;
+      const node = visibleItems[visibleIndex];
+      lbImg.src = node.querySelector('img').src;
+      lbMeta.textContent = node.dataset.title + " — " + node.dataset.desc;
+    });
+    qs('#nextBtn').addEventListener('click', () => {
+      if(visibleItems.length === 0) return;
+      visibleIndex = (visibleIndex + 1) % visibleItems.length;
+      const node = visibleItems[visibleIndex];
+      lbImg.src = node.querySelector('img').src;
+      lbMeta.textContent = node.dataset.title + " — " + node.dataset.desc;
+    });
+
+    // close on backdrop click
+    lightbox.addEventListener('click', (e) => {
+      if(e.target === lightbox) closeLightbox();
+    });
+
+    // keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if(lightbox.classList.contains('show')){
+        if(e.key === 'Escape') closeLightbox();
+        if(e.key === 'ArrowLeft') qs('#prevBtn').click();
+        if(e.key === 'ArrowRight') qs('#nextBtn').click();
+      }
+    });
+
+    // --- Contact form (fake send) ---
+    qs('#contactForm').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const name = qs('#name').value.trim();
+      const email = qs('#email').value.trim();
+      const msg = qs('#message').value.trim();
+      if(!name || !email || !msg){
+        alert('Please fill all fields');
+        return;
+      }
+      // replace with real submission later
+      alert('Thanks, ' + name + '! Message received. (This is a demo action.)');
+      qs('#contactForm').reset();
+    });
+
+    // --- Small scroll reveal using IntersectionObserver ---
+    const revealEls = qsa('.card, .section-title, .hero-left');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.style.opacity = 1;
+          e.target.style.transform = 'translateY(0)';
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.12});
+    // set initial style
+    revealEls.forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(10px)';
+      el.style.transition = 'all 600ms ' + 'var(--ease)';
+      io.observe(el);
+    });
+
+    // Ensure visible items initialized
+    refreshVisibleItems();
+  </script>
+</body>
+</html>

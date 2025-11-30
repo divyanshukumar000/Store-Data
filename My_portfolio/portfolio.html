@@ -1,0 +1,1404 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+    <head> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <title>Resume</title> 
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"> 
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script> 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"> 
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet"> 
+<style> 
+body {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 10px 30px;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 576px) {
+    .navbar {
+        padding: 10px;
+    }
+    .main {
+        padding-top: 20px;
+    }
+}
+
+.main {
+    background-image: url(https://png.pngtree.com/thumb_back/fh260/background/20230415/pngtree-website-technology-line-dark-background-image_2344719.jpg);
+    height: 100vh;
+    padding-top: 90px;
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    background-repeat: no-repeat;
+    color: antiquewhite;
+}
+
+.navbar-left h2 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+@media (max-width: 592px) {
+    .main {
+        height: auto;
+        position: relative;
+    }
+    .navbar-left h2 {
+        text-align: center;
+        width: 100%;
+    }
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+    }
+    .navbar-right {
+        justify-content: center;
+    }
+    .navbar ul li{
+        margin-left:5px !important;
+    }
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navbar-right ul {
+    gap: 15px;
+}
+
+.navbar-right ul li {
+    list-style: none;
+    display: inline-block;
+    margin-left:1rem;
+}
+
+.navbar-right ul li a {
+    margin-top: 10px;
+    display: inline-block;
+    font-size: 1.3rem;
+    color: antiquewhite;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: solid 1px yellow;
+    border-width: medium;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    padding: 10px 15px;
+}
+
+.navbar-right ul li a:hover {
+    background-color: #ffcc00;
+    color: #000;
+    transform: scale(1.1);
+}
+
+/* MENU ICON */
+.menu {
+    position: relative;
+    z-index: 10000;
+}
+
+.menu i {
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 12px;
+    border: solid 1px yellow;
+    border-width: medium;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.menu i.active {
+    background-color: antiquewhite;
+    color: #000;
+    transform: rotate(90deg);
+}
+
+/* OVERLAY MENU */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s ease;
+    z-index: 9999;
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.overlay a {
+    color: #ffcc00;
+    font-size: 2rem;
+    margin: 15px 0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.overlay a:hover {
+    color: antiquewhite;
+}
+
+/* CHANGING TEXT */
+#changing-text {
+    font-size: 3.5rem;
+    color: #fff;
+    text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00, 0 0 30px #ffcc00;
+    animation: glow 2s ease-in-out infinite alternate;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px #ffcc00, 0 0 10px #ffcc00, 0 0 15px #ffcc00;
+    }
+    to {
+        text-shadow: 0 0 20px #ffcc00, 0 0 30px #ffcc00, 0 0 40px #ffcc00;
+    }
+}
+
+/* CONTENT */
+.content {
+    text-align: center;
+    padding: 10px 18px;
+}
+
+.content p {
+    font-size: 18px;
+    font-family: 'Times New Roman', Times, serif;
+    padding: 14px;
+    line-height: 30px;
+    font-weight: bold;
+}
+
+.content .text {
+    margin-top: 140px;
+}
+
+.content img.image1 {
+    margin-top: 40px;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+}
+
+/* RESPONSIVE HOME */
+@media (max-width: 992px) {
+    .main {
+        height: auto;
+    }
+    .content {
+        text-align: center;
+        padding: 20px;
+    }
+    .content .text {
+        margin-top: 10px;
+    }
+    .content .row {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+    #changing-text {
+        font-size: 2.3rem;
+    }
+    .content p {
+        font-size: 16px;
+        line-height: 28px;
+        padding: 10px;
+    }
+    .content img.image1 {
+        margin-top: 20px;
+        width: 80%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    #changing-text {
+        font-size: 1.6rem;
+    }
+    .content p {
+        font-size: 14px;
+        padding: 8px;
+    }
+    .content img.image1 {
+        width: 90%;
+        margin-top:50px;
+        max-width: 250px;
+    }
+    .content .text {
+        margin-top: 10px;
+    }
+}
+
+/* ABOUT */
+.about {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.about h3 {
+    margin: 28px;
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #000;
+}
+
+.box {
+    width: 100%;
+    height: 80vh;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #ffcc00;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #ffcc00;
+}
+
+@media (max-width: 992px) {
+    .box {
+        height: auto;
+    }
+}
+
+@media (max-width: 552px) {
+    .box img.image2 {
+        height: 450px !important;
+    }
+}
+
+.box .row {
+    padding: 18px;
+}
+
+.box h2 {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+.box p {
+    padding: 14px;
+    overflow: hidden;
+    border: 2px solid black;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    color: #1d2476;
+}
+
+.box span {
+    color: #000;
+}
+
+.box i {
+    margin: 5px;
+    font-size: 1.3rem;
+    color: #76381d;
+}
+
+.box p span i:hover {
+    color: #fff;
+    transform: scale(1.5);
+}
+
+.box p:hover {
+    color: #fff;
+    background: linear-gradient(to right, #ffcc00 0%, #ff6600 100%);
+}
+
+.box h5 {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+.box button {
+    margin: 14px;
+    font-family: 'Poppins', sans-serif;
+    padding: 10px 24px;
+    background: linear-gradient(to right, #ffcc00 0%, #ff6600 100%);
+}
+
+.box img.image2 {
+    width: 100%;
+    max-width: 400px;
+    height: 500px;
+}
+
+@keyframes glowBorder {
+    0% {
+        box-shadow: 0 0 5px #ffcc00;
+    }
+    50% {
+        box-shadow: 0 0 20px #ff6600;
+    }
+    100% {
+        box-shadow: 0 0 5px #ffcc00;
+    }
+}
+
+.image2 {
+    border-radius: 15px;
+    animation: glowBorder 2s infinite ease-in-out;
+}
+
+/* SKILLS */
+.skills {
+    background: url(https://www.shutterstock.com/image-illustration/growth-arrow-progress-success-business-600nw-1997712335.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #fff;
+    padding: 18px;
+}
+
+.skills h3 {
+    color: #fff;
+    margin-bottom: 25px;
+    font-size: 2.5rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.skills h4 {
+    font-size: 2rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.skills p {
+    font-size: 1.2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-bottom: 25px;
+}
+
+.circle-wrapper {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.circular {
+    --color1: #ffcc00;
+    --color2: #ff6600;
+    --percent: 80;
+
+    font-family: cursive;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(var(--color1) calc(var(--percent) * 1%), #222 calc(var(--percent) * 1%));
+    position: relative;
+}
+
+.circular::before {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: #000;
+    border-radius: 50%;
+}
+
+.circular span {
+    position: relative;
+    z-index: 1;
+    color: #ffcc00;
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* HOBBIES */
+.hobbies img.hobby {
+    width: 100%;
+    max-width: 100px;
+    height: 100px;
+}
+
+.hobbies img.hobby:hover {
+    transform: scale(1.2);
+    box-shadow: 0px 0px 10px #ff6600;
+}
+
+/* EDUCATION */
+.education {
+    background: #f8f9fa;
+    color: #000;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.education h3 {
+    color: #ff6600;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+.education h5 {
+    padding: 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+.education p {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 20px;
+}
+
+.education img.edu-bg {
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 572px) {
+    .education {
+        padding: 0px !important;
+        margin: 0px;
+    }
+    .education h3 {
+    margin-bottom: 10px !important;
+}
+}
+
+.project {
+    padding: 40px 20px;
+    background: #f8f9fa;
+}
+
+.project h3 {
+    text-align: center;
+    font-size: 2.6rem;
+    color: #ff6600;
+    margin-bottom: 20px;
+}
+
+.project-title {
+    font-size: 2rem;
+    margin: 30px 0 15px;
+    color: #333;
+    font-family: 'Franklin Gothic Medium', sans-serif;
+}
+
+.project-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.project-box {
+    width: 320px;
+    background: #fff;
+    border: 2px solid #ffcc00;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 0 10px rgba(255, 190, 0, 0.5);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.project-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #ffcc00;
+}
+
+.project-box img {
+    width: 100%;
+    border-radius: 10px;
+    height: 180px;
+    object-fit: cover;
+}
+
+.project-box h4 {
+    margin-top: 12px;
+    font-size: 1.4rem;
+    color: #ff6600;
+}
+
+.project-box p {
+    font-size: 0.9rem;
+    font-family: Arial;
+    color: #444;
+    margin: 8px 0 12px;
+}
+
+.project-box .btn {
+    display: inline-block;
+    background: linear-gradient(to right, #ffcc00, #ff6600);
+    padding: 8px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.project-box .btn:hover {
+    background: linear-gradient(to right, #ff6600, #ffcc00);
+}
+
+
+/* CONTACT */
+.contact {
+    background-image: url(https://gkfnursing.com/wp-content/uploads/2023/12/cloud4c-company-contact-1Desktop.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
+    width: 100%;
+    min-height: 90vh;
+    padding: 20px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact h3 {
+    text-align: center;
+    color: #fff;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 2.5rem;
+    padding-bottom: 14px;
+}
+
+.contact .box-2 {
+    width: 100%;
+    height: auto;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid #f8f9fa;
+    border-radius: 10px;
+}
+
+.box-2 .row {
+    padding: 40px 80px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.box-2 input {
+    padding: 10px 190px;
+    margin-top: 14px;
+    box-sizing: border-box;
+    background: none;
+    border: 2px solid #000;
+    color:#fff;
+}
+
+.box-2 textarea {
+    padding: 30px 185px;
+    margin-top: 14px;
+    box-sizing: border-box;
+    background: none;
+    border: 2px solid #000;
+    color:#fff;
+}
+
+.box-2 button {
+    padding: 10px 30px;
+    margin-top: 14px;
+    font-weight: bold;
+    background-color: #ff6600;
+    border: none;
+}
+
+.box-2 h5 {
+    font-size: 2rem;
+    padding: 14px;
+    color: #ffcc00;
+    font-weight: bold;
+    font-family: sans-serif;
+}
+
+.box-2 p {
+    font-size: 1rem;
+    padding: 0px 14px;
+    color: #fff;
+    font-family: sans-serif;
+}
+
+.box-2 .detail {
+    font-family: sans-serif;
+    padding: 14px;
+}
+
+.box-2 h4 {
+    font-size: 1.3rem;
+}
+
+.box-2 h4 a {
+    text-decoration: none;
+    color: #212529;
+}
+
+/* CONTACT RESPONSIVE */
+@media (max-width: 992px) {
+    .contact {
+        padding: 20px;
+        height: auto;
+    }
+
+    .box-2 {
+        height: auto;
+        padding: 20px 15px;
+    }
+
+    .box-2 .row {
+        padding: 10px;
+        text-align: center;
+    }
+
+    .box-2 input,
+    .box-2 textarea {
+        width: 100%;
+        padding: 10px 15px;
+        margin-top: 12px;
+    }
+
+    .box-2 textarea {
+        height: 120px;
+    }
+
+    .box-2 button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 14px;
+        font-size: 1rem;
+    }
+
+    .box-2 h5 {
+        font-size: 1.5rem;
+    }
+
+    .box-2 p {
+        font-size: 0.9rem;
+    }
+
+    .box-2 .detail {
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    .box-2 h4 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+        color: #fff;
+    }
+
+    .box-2 h4 a {
+        color: #fff;
+    }
+}
+
+@media (max-width: 576px) {
+    .contact {
+        padding: 10px;
+        background-position: center;
+        background-size: cover;
+        height: auto !important;
+    }
+
+    .box-2 {
+        border-radius: 8px;
+    }
+
+    .box-2 input,
+    .box-2 textarea {
+        font-size: 0.9rem;
+    }
+
+    .box-2 button {
+        font-size: 0.95rem;
+    }
+
+    .box-2 h5 {
+        font-size: 1.3rem;
+    }
+}
+
+/* FOOTER */
+.footer {
+    background: rgb(8, 23, 28);
+    color: #ffcc00;
+    padding: 20px 30px;
+    font-family: 'Poppins', sans-serif;
+    border-top: 2px solid #ff6600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-left p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.footer-right {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-right a {
+    color: #ffcc00;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.footer-right a:hover {
+    color: #fff;
+    transform: scale(1.2);
+}
+
+/* BACK TO TOP BUTTON */
+#scrollTopBtn {
+    bottom: 20px;
+    transform: translateX(-50%);
+    background-color: #ff6600;
+    color: #fff;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 0 10px #ffcc00;
+    transition: all 0.3s ease;
+    display: none;
+    z-index: 9999;
+}
+
+#scrollTopBtn:hover {
+    background-color: #ffcc00;
+    color: #000;
+    transform: translateX(-50%) scale(1.1);
+}
+
+@media (max-width: 576px) {
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-left,
+    .footer-right {
+        justify-content: center;
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+/* SMOOTH SCROLL */
+html {
+    scroll-behavior: smooth;
+}
+
+
+</style>
+ </head>
+  <body>
+<div id="home" class="main">
+
+    <div class="navbar container-fluid">
+        <div class="navbar-left">
+            <h2>Divyanshu</h2>
+        </div>
+
+        <div class="navbar-right">
+            <ul class="social">
+                <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-telegram"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+            </ul>
+
+            <div class="menu">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#skills">My Skills</a>
+        <a href="#project">My Project</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="content container">
+        <div class="row">
+
+            <div class="col-lg-6 col-md-12 col-12">
+                <div class="text">
+                    <h1 id="changing-text">My Name is Divyanshu</h1>
+                    <p>
+                        “Aspiring Web Developer with strong problem-solving and coding skills,
+                        passionate about creating efficient and modern web solutions.”
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-12 col-12">
+                <img src="pic/pic1.jpg" alt="" class="image1">
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<div id="about" class="about">
+    <h3>About me</h3>
+
+    <div class="box container">
+        <div class="row">
+
+            <div class="col-lg-6 col-md-6 col-12">
+                <h2>My Biography</h2>
+
+                <div class="row">
+
+                    <div class="col-lg-6 col-md-12 col-12">
+                        <p>
+                            Name: <br>
+                            <span>Divyanshu Kumar</span>
+                        </p>
+                    </div>
+
+                    <div class="col-lg-6 col-md-12 col-12">
+                        <p>
+                            Email:
+                            <span>divyanshuseth071@gmail.com</span>
+                        </p>
+                    </div>
+
+                    <div class="col-lg-6 col-md-12 col-12">
+                        <p>
+                            Phone: <br>
+                            <span>91+ 6207742806</span>
+                        </p>
+                    </div>
+
+                    <div class="col-lg-6 col-md-12 col-12">
+                        <p>
+                            Address:
+                            <span>Bihar Sharif (Nalanda 803101)</span>
+                        </p>
+                    </div>
+
+                    <div class="col-lg-6 col-md-12 col-12 mx-auto">
+                        <p>
+                            Follow me on:
+                            <span>
+                                <i class="fa-brands fa-facebook"></i>
+                                <i class="fa-brands fa-instagram"></i>
+                                <i class="fa-brands fa-telegram"></i>
+                                <i class="fa-brands fa-twitter"></i>
+                            </span>
+                        </p>
+                    </div>
+
+                </div>
+
+                <h5>
+                    “A highly self-motivated individual with a strong desire to learn and grow,
+                    performing every task with consistency, patience, and confidence.”
+                </h5>
+
+                <button>Hire me</button>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-12 mt-4">
+                <img src="pic/pic2.jpg" alt="" class="image2">
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="skills" class="skills" style="text-align: center; margin: 40px auto;">
+    <h3>My Skills</h3>
+
+    <div class="row">
+
+        <!-- Technical Skills -->
+        <div class="col-lg-6 col-md-12 col-12">
+            <h4>Technical Skills</h4>
+
+            <p>
+                Har project mein apni creativity aur skills ka best dene ki koshish karta hoon —
+                quality aur innovation mera focus hai.
+            </p>
+
+            <div class="circle-wrapper">
+                <div class="circular" data-percent="95">
+                    <span>HTML<br>95%</span>
+                </div>
+
+                <div class="circular" data-percent="90">
+                    <span>CSS<br>90%</span>
+                </div>
+
+                <div class="circular" data-percent="75">
+                    <span>JavaScript<br>75%</span>
+                </div>
+
+               <div class="circular" data-percent="80">
+                    <span>PHP<br>80%</span>
+                </div>
+
+                <div class="circular" data-percent="87">
+                    <span>Mysql<br>87%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hobbies -->
+        <div class="col-lg-6 col-md-12 col-12">
+            <h4>My Hobbies</h4>
+
+            <div class="row hobbies">
+
+                <div class="col-4">
+                    <img src="https://st4.depositphotos.com/20838724/22973/v/450/depositphotos_229734698-stock-illustration-custom-coding-symbol-programming-icon.jpg" alt="" class="hobby">
+                    <p>Coding</p>
+
+                    <img src="https://png.pngtree.com/png-vector/20191018/ourmid/pngtree-gym-logo-png-image_1824195.jpg" alt="" class="hobby">
+                    <p>Workout</p>
+                </div>
+
+                <div class="col-4">
+                    <img src="https://static.vecteezy.com/system/resources/previews/023/133/641/non_2x/man-traveling-logo-vector.jpg" alt="" class="hobby">
+                    <p>Travelling</p>
+
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/046/472/384/small/businessman-thinking-silhouette-silhouette-of-a-young-businessman-thinking-businessman-thinking-logo-businessman-thinking-logo-vector.jpg" alt="" class="hobby">
+                    <p>Thinking</p>
+                </div>
+
+                <div class="col-4">
+                    <img src="https://png.pngtree.com/element_our/sm/20180415/sm_5ad31d9b53530.png" alt="" class="hobby">
+                    <p>Music</p>
+
+                    <img src="https://media.istockphoto.com/id/1332607841/vector/people-idea-logo-template-design.jpg?s=612x612&w=0&k=20&c=DmJKVd5yu8CRw10pvD1yoZq5_-bLx_AdBThXnES4qjI=" alt="" class="hobby">
+                    <p>Learning</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+ <div class="education">
+    <h3>Education</h3>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-6 col-md-12 col-12 mt-5">
+
+                <h5>Bachelor of Arts (BA)</h5>
+                <p>
+                    <strong>Patliputra University</strong> — (2025-29) - Present
+                </p>
+                <p>
+                    “While pursuing my Bachelor of Arts, I am also focusing on developing skills
+                    outside my academic stream. I have chosen Website Development as my primary
+                    area of interest to expand my technical and creative abilities.”
+                </p>
+
+                <hr>
+
+                <h5>Intermediate (Arts)</h5>
+                <p>
+                    <strong>Kisan College, Soahsarai</strong> — 2025
+                </p>
+
+                <hr>
+
+                <h5>Matriculation (CBSE)</h5>
+                <p>
+                    <strong>Rosemary Land School, Bihar Sharif</strong> — 2023
+                </p>
+
+            </div>
+
+            <div class="col-lg-6">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/006/817/039/small/educational-equipment-boards-and-books-education-concept-with-copy-space-photo.jpg"
+                     alt=""
+                     class="edu-bg">
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="project" class="project">
+
+    <h3>My Projects</h3>
+
+    <!-- FRONTEND PROJECTS -->
+    <h2 class="project-title">Frontend Projects (HTML, CSS, JS)</h2>
+
+    <div class="project-container">
+
+        <!-- Project 1 -->
+        <div class="project-box">
+            <img src="pic/front1.jpg" alt="">
+            <h4>Portfolio Website</h4>
+            <p>Fully responsive portfolio created using HTML, CSS & JavaScript.</p>
+            <a href="#" class="btn">View Project</a>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-box">
+            <img src="pic/front2.jpg" alt="">
+            <h4>Landing Page</h4>
+            <p>Modern UI design with smooth scroll animations.</p>
+            <a href="#" class="btn">View Project</a>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-box">
+            <img src="pic/front3.jpg" alt="">
+            <h4>Weather App</h4>
+            <p>JavaScript API based weather search with clean UI.</p>
+            <a href="#" class="btn">View Project</a>
+        </div>
+
+    </div>
+
+
+
+    <!-- BACKEND PROJECTS -->
+    <h2 class="project-title">Backend Projects (PHP, MySQL)</h2>
+
+    <div class="project-container">
+
+        <!-- Project 1 -->
+        <div class="project-box">
+            <img src="pic/back1.jpg" alt="">
+            <h4>Login System</h4>
+            <p>Secure login & registration using PHP + MySQL.</p>
+            <a href="#" class="btn">View Project</a>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-box">
+            <img src="pic/back2.jpg" alt="">
+            <h4>Contact Form Database</h4>
+            <p>Form data saved to MySQL with backend validation.</p>
+            <a href="#" class="btn">View Project</a>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-box">
+            <img src="pic/back3.jpg" alt="">
+            <h4>Admin Dashboard</h4>
+            <p>Manage users, data & reports with PHP & MySQL.</p>
+            <a href="#" class="btn">View Project</a>
+        </div>
+
+    </div>
+
+
+
+    <!-- MINI PROJECTS -->
+    <h2 class="project-title">Mini Extra Projects</h2>
+
+    <div class="project-container">
+
+        <!-- Mini Project 1 -->
+        <div class="project-box">
+            <img src="pic/mini1.jpg" alt="">
+            <h4>QR Code Generator</h4>
+            <p>Instant QR generator using JavaScript library.</p>
+            <a href="#" class="btn">View Project</a>
+        </div>
+
+        <!-- Mini Project 2 -->
+        <div class="project-box">
+            <img src="pic/mini2.jpg" alt="">
+            <h4>Password Generator</h4>
+            <p>Generate strong secure random passwords.</p>
+            <a href="#" class="btn">View Project</a>
+        </div>
+
+    </div>
+
+</div>
+
+<div id="contact" class="contact">
+    <h3>Contact me</h3>
+
+    <div class="box-2">
+        <div class="row container">
+
+            <!-- Contact Form -->
+            <div class="col-lg-6 col-md-12 col-12">
+                <input type="text" placeholder="Full Name"><br>
+                <input type="text" placeholder="Email Address"><br>
+                <input type="text" placeholder="Phone"><br>
+
+                <textarea name="text" placeholder="Message"></textarea><br>
+
+                <button>Send Message</button>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="col-lg-6 col-md-12 col-12">
+                <h5>Contact me for more details</h5>
+
+                <p>
+                    Have a project in mind or want to work together? I’d love to hear from you!
+                    Drop me a message below or contact me through email — let’s create something great together.
+                </p>
+
+                <div class="detail">
+                    <h4><i class="fa-solid fa-phone-volume"></i> +91 6207742806</h4>
+
+                    <h4>
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="">divyanshuseth071@gmail.com</a>
+                    </h4>
+
+                    <h4><i class="fa-solid fa-location-dot"></i> Bihar Sharif, Nalanda (803101)</h4>
+
+                    <h4><i class="fa-brands fa-instagram"></i> dk.divyanshukumar.1</h4>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-left">
+        <p>Thank you for visiting my site 💛</p>
+    </div>
+
+    <div class="footer-right">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-telegram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+    </div>
+
+    <button id="scrollTopBtn" title="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+</footer>
+
+<script>
+    // menu toggle
+    const menuIcon = document.getElementById('menu-icon');
+    const overlay = document.getElementById('overlay');
+    menuIcon.addEventListener('click', () => {
+    menuIcon.classList.toggle('active');
+    overlay.classList.toggle('active');
+    if (menuIcon.classList.contains('active')) {
+    menuIcon.classList.replace('fa-bars', 'fa-xmark');
+    } else {
+    menuIcon.classList.replace('fa-xmark', 'fa-bars');
+    }
+    });
+    document.querySelectorAll('.overlay a').forEach(link => {
+    link.addEventListener('click', () => {
+    overlay.classList.remove('active');
+    menuIcon.classList.remove('active');
+    menuIcon.classList.replace('fa-xmark', 'fa-bars');
+    });
+    });
+    
+    const homeImg = document.querySelector(".image1");
+
+window.addEventListener("load", () => {
+    homeImg.style.opacity = "0";
+    homeImg.style.transform = "translateX(80px) scale(0.8)";
+
+    setTimeout(() => {
+        homeImg.style.transition = "1.2s ease";
+        homeImg.style.opacity = "1";
+        homeImg.style.transform = "translateX(0px) scale(1)";
+    }, 300);
+});
+// ABOUT BOX ANIMATION
+const aboutBox = document.querySelector(".about .box");
+const aboutTexts = document.querySelectorAll(".about .box p, .about .box h2, .about .box h5, .about .box button");
+
+window.addEventListener("scroll", () => {
+    let boxPos = aboutBox.getBoundingClientRect().top;
+    let screenPos = window.innerHeight / 1.2;
+
+    if (boxPos < screenPos) {
+        aboutBox.style.opacity = "1";
+        aboutBox.style.transform = "translateY(0)";
+    }
+});
+
+aboutBox.style.opacity = "0";
+aboutBox.style.transform = "translateY(-100px)";
+aboutBox.style.transition = "1s ease";
+
+// inner content animation
+aboutTexts.forEach((el, i) => {
+    el.style.opacity = "0";
+    el.style.transform = "translateX(-40px)";
+    el.style.transition = `.7s ${i * 0.15}s ease`;
+});
+
+window.addEventListener("scroll", () => {
+    let pos = aboutBox.getBoundingClientRect().top;
+    let screen = window.innerHeight / 1.1;
+
+    if (pos < screen) {
+        aboutTexts.forEach(el => {
+            el.style.opacity = "1";
+            el.style.transform = "translateX(0px)";
+        });
+    }
+});
+    
+    // EDUCATION ANIMATION (Left & Right)
+const eduLeft = document.querySelector(".education .col-lg-6:nth-child(1)");
+const eduRight = document.querySelector(".education .col-lg-6:nth-child(2)");
+
+eduLeft.style.opacity = "0";
+eduLeft.style.transform = "translateX(-40px)";
+eduLeft.style.transition = "0.9s ease";
+
+eduRight.style.opacity = "0";
+eduRight.style.transform = "translateX(40px)";
+eduRight.style.transition = "0.9s ease";
+
+window.addEventListener("scroll", () => {
+    let pos = eduLeft.getBoundingClientRect().top;
+    let screen = window.innerHeight - 150;
+
+    if (pos < screen) {
+        eduLeft.style.opacity = "1";
+        eduLeft.style.transform = "translateX(0)";
+        eduRight.style.opacity = "1";
+        eduRight.style.transform = "translateX(0)";
+    }
+});
+// CONTACT EFFECTS
+const inputs = document.querySelectorAll(".box-2 input, .box-2 textarea");
+const sendBtn = document.querySelector(".box-2 button");
+
+// input focus glow
+inputs.forEach(inp => {
+    inp.addEventListener("focus", () => {
+        inp.style.boxShadow = "0 0 12px #ff6600";
+        inp.style.transition = ".4s ease";
+    });
+    inp.addEventListener("blur", () => {
+        inp.style.boxShadow = "none";
+    });
+});
+
+// send button shake
+sendBtn.addEventListener("mouseenter", () => {
+    sendBtn.style.transform = "scale(1.1)";
+    sendBtn.style.boxShadow = "0 0 20px #ffcc00";
+    sendBtn.style.transition = ".3s";
+});
+
+sendBtn.addEventListener("mouseleave", () => {
+    sendBtn.style.transform = "scale(1)";
+    sendBtn.style.boxShadow = "none";
+});
+
+    // text style
+     const texts = [
+    "My Name is Divyanshu",
+    "I am a Web Developer",
+    "This is my Portfolio"
+    ];
+
+
+    let count = 0;
+    let index = 0;
+    let isDeleting = false;
+    let currentText = '';
+    const textElement = document.getElementById("changing-text");
+
+
+    function typeEffect() {
+    currentText = texts[count];
+
+
+    if (!isDeleting) {
+    textElement.textContent = currentText.slice(0, ++index);
+
+
+    if (index === currentText.length) {
+    isDeleting = true;
+    setTimeout(typeEffect, 1500);
+    return;
+    }
+    } else {
+    textElement.textContent = currentText.slice(0, --index);
+
+
+    if (index === 0) {
+    isDeleting = false;
+    count = (count + 1) % texts.length;
+    }
+    }
+
+
+    const speed = isDeleting ? 50 : 100;
+    setTimeout(typeEffect, speed);
+    }
+
+
+    typeEffect();
+
+    // button style
+     const scrollTopBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+    scrollTopBtn.style.display = "block";
+    } else {
+    scrollTopBtn.style.display = "none";
+    }
+    });
+    scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    </script>
+</body> 
+</html>

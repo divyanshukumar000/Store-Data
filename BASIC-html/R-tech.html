@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+/* HEADER STYLING */
+.header {
+    height: 15vh;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #b7d1cc;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1000;
+}
+
+/* LOGO */
+.header img {
+    width: 180px;
+    height: 90px;
+}
+
+/* NAVIGATION MENU */
+.header .right {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.header ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.header .right ul li {
+    display: inline-block;
+    font-size: 20px;
+    padding: 10px 15px;
+    color: black;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.header .right ul li:hover {
+    color: #d72c2c;
+}
+
+/* SEARCH BOX */
+.search-box {
+    text-align: center;
+    border-radius: 20px;
+    border: none;
+    padding: 8px 15px;
+    margin-left: 15px;
+    outline: none;
+}
+
+/* DROPDOWN MENU */
+.dropdown-parent {
+    position: relative;
+}
+
+.dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: none;
+    border-radius: 5px;
+    min-width: 200px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+}
+
+/* SHOW DROPDOWN ON HOVER */
+.dropdown-parent:hover .dropdown {
+    display: block;
+}
+
+/* DROPDOWN ITEMS */
+.dropdown ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dropdown ul li {
+    padding: 15px 15px;
+    font-size: 16px;
+    display: block;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dropdown ul li:hover {
+    background-color: orange;
+}
+
+/* MOBILE MENU ICON */
+.menu {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    margin-right: 20px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 992px) {
+    .header .right {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+    }
+}
+
+ /* Section-1 */
+.section-1 {
+    height:85vh;
+    width:100%;
+    background-image:url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhDdMG4795eM3uhyfhAX8uf8EZTdGPmhhMD2VM8Ry4fkxSFIS-GmYgmHm55XkVheMkRzk&usqp=CAU);
+    background-repeat: no-repeat;
+    background-size: cover;
+} 
+.section-1 .left h3{
+    padding-top:80px;
+    font-size:64px;
+    font-weight:bold;
+}
+.section-1 .left p{
+    font-size:20px;
+    margin-top:20px;
+}
+.section-1 .left button{
+    margin-top:20px;
+    width:200px;
+    height:50px;
+    background-color:white;
+    color:#d72c2c;
+    border-radius:20px;
+    border-style:none;
+    font-weight:bold;
+}
+.section-1 .left button:hover{
+    background-color:#d72c2c;
+    color:white;
+    transition:1s;
+}
+.section-1 .right img{
+    width:700px;
+    padding-top:60px;
+}
+@media(max-width:500px){
+    .section-1{
+        position: relative; 
+        height: auto !important;
+    }
+     .section-1 .right img{
+        padding-top:20px;
+        width:100%;
+     }
+}
+
+
+/* Section-2 */
+.section-2{
+    height:55vh;
+    background-image: url(https://img.freepik.com/free-vector/modern-abstract-dark-violate-pink-background_84443-2788.jpg?semt=ais_hybrid&w=740&q=80);
+}
+.section-2 h1{
+    text-align: center;
+    padding-top:20px;
+    color:white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight:bold;
+}
+.section-2 .card{
+    height:200px;
+    border-radius:20px;
+    box-shadow: 0px 4px 10px rgba(189, 169, 169, 0.1);
+}
+.section-2 .card img{
+    width:60px;
+    margin-top:10px;
+}
+.section-2 .card h3{
+    font-size:16px;
+    text-align: center;
+    font-weight:bold;
+    margin-top:10px;
+}
+.section-2 .card p{
+    margin-left:10px;
+    text-align: center;
+}
+.section-2 .card:hover{
+    background-color:rgb(253, 129, 150);
+    transition:1s;
+    color:white;
+}
+.section-2 button{
+    margin: 20px auto;
+    display: block;
+    width: 220px;
+    border-radius:10px;
+}
+
+@media(max-width:992px){
+    .section-2{
+        position: relative;
+        height:auto;  
+    
+    }
+}
+@media(max-width:992px){
+    .section-2 button{
+        position: relative;
+        width:220px;
+    }
+}
+
+
+/* Section-3 */
+.Slide{
+    display: flex;
+    gap:20px;
+    transition: transform 0.5s ease-in-out;
+    
+}
+.section-3{
+    overflow: hidden;
+}
+.section-3 h1{
+    text-align: center;
+}
+.section-3 .card{
+    min-width: 400px;           
+    max-width: 400px;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(207, 36, 36, 0.1);
+    /* transition: transform 0.3s ease; */
+    margin-top:20px;
+    height:400px;
+    text-align: center;
+    align-items: center;
+}
+.section-3 .card:hover {
+    transform: scale(1.05);
+    background-color:#350f47;
+    color:white;
+    transition:0.5s;
+}
+.section-3 .card img{
+    width:100%;
+    height:200px !important;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+@media(max-width: 768px) {
+    .section-3 .card {
+        min-width: 280px;
+        max-width: 280px;
+    }
+}
+
+.section-4{
+    margin-top:100px;
+}
+.section-4 h2{
+    text-align: center;
+    font-size:35px;
+    font-weight: bold;
+}
+.swipe .swipe-img img{
+    width:160px;
+    height:80px;
+}
+.swipe{
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 0;
+    white-space: nowrap;
+    position: relative;
+}
+.swipe-img{
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll 15s linear infinite;
+}
+ @keyframes scroll {
+      0% { transform: translateX(0); }
+      100%   { transform: translateX(-50%); }
+}
+
+.video video{
+    width:100%;
+    height: auto;
+    display: block;
+}
+.section-5{
+    height:auto !important;
+    padding:40px 0;
+    width:100%;
+    background-image:url(https://cdn.wallpapersafari.com/24/84/dhmWB8.jpg);
+    background-repeat:no-repeat;
+    background-size:cover;
+}
+.section-5 h3{
+    font-size:35px;
+    text-align: center;
+    color:white;
+}
+.section-5 h2{
+    color:white;
+}
+.section-5 p{
+    color:white;
+}
+.section-5 .card{
+    align-items: center;
+    height:400px;
+    text-align: center;
+    background-color:transparent;
+    border-radius:30px;
+}
+.section-5 .card img{
+    margin-top:20px;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+}
+.section-5 .card:hover{
+    transform: scale(1.05);
+    border-color: #d72c2c;
+    box-shadow: #d72c2c;
+    background-color: #b7d1cc;
+    transition:1s;
+}
+@media(max-width:500px){
+    .section-5{
+        position: relative;
+        height: auto !important;;
+    }
+}
+@media(max-width:900px){
+    .section-5{
+        height:1850px;
+    }
+}
+@media(max-width:500px){
+    .section-5 .card{
+        height:auto;
+    }
+}
+.review{
+    height:15vh;
+    width:100%;
+    background-image:url(https://static.vecteezy.com/system/resources/previews/008/311/935/non_2x/the-illustration-graphic-consists-of-abstract-background-with-a-blue-gradient-dynamic-shapes-composition-eps10-perfect-for-presentation-background-website-landing-page-wallpaper-vector.jpg);
+    text-align: center;
+}
+.review p{
+    font-size:30px;
+    font-weight: bold;
+    color:white;
+}
+@media(max-width:500px){
+    .review{
+    height:auto;
+    }
+}
+
+/* Section-6 */
+.section-6 {
+  background: #f9fafb;
+  padding: 40px 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  max-width: 700px;
+  margin: 40px auto;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Heading Style */
+.section-6 h4 {
+  text-align: center;
+  color: #222;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.section-6 h4::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: #3b82f6;
+  margin: 10px auto;
+  border-radius: 5px;
+}
+.section-6 h3 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.project-list li {
+  background: #fff;
+  padding: 15px 20px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  border-left: 10px solid #3b82f6;
+}
+
+.project-list li:hover {
+  background: #e9f3ff;
+  transform: translateX(5px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+.project-list li span {
+  font-size: 14px;
+  color: #555;
+  font-style: italic;
+}
+@media (max-width: 600px) {
+  .section-6 {
+    padding: 25px 15px;
+  }
+  .project-list li span {
+    margin-top: 5px;
+  }
+}
+@media(max-width:992px){
+    .section-6 .cont{
+        height:auto;
+    }
+}
+.section-7{
+    text-align: center;
+
+}
+.section-7 .card{
+    padding:10px 10px;
+    margin:10px;
+    height:140px;
+    border-radius:10px;
+    box-shadow:4px 4px rgba(0,0,0,0.6);
+    border-style:none;
+}
+.section-7 .card:hover{
+    transform:scale(1.04);
+    background-color: cornsilk;
+    transition:1s;
+}
+.section-7 .card h2{
+    font-size:24px;
+}
+@media(max-width:600px){
+    .section-7 .card{
+        width:90%;
+        height: 255px !important;;
+        padding:auto;
+    }
+    
+}
+@media(max-width:600px){
+    .section-7 .card{
+        height:150px;
+    }
+    
+}
+.rating{
+    height:200px;
+    width:100%;
+    text-align: center;
+    background-color:#777;
+}
+.rating h4{
+    padding-top:40px;
+    color:white;
+    font-size:34px;
+    font-weight:700;
+}
+.rating h2{
+    color:#f96027;
+}
+.rating p{
+    font-size:20px;
+    color:white;
+}
+@media(max-width:600px){
+    .rating{
+        height: auto;
+    }
+}
+.section-8 img{
+    width:800px;
+    margin-top:20px;
+    height:500px;
+}
+.section-8 h5{
+    text-align: center;
+    font-size:34px;
+    color:red;
+}
+.section-8 .card{
+    margin-top:20px;
+    padding:20px 20px;
+    text-align: center;
+    box-shadow:4px 4px rgba(0,0,0,0.8);
+    height:auto;
+}
+.section-8 input{
+    text-align: center;
+    margin-top:20px;
+}
+.section-8 button{
+    background-color: #d72c2c;
+    color:white;
+    margin-top:20px;
+}
+@media(max-width:600px){
+    .section-8 img{
+    width: 400px !important;;
+        height:auto;
+    }
+    .section-8 .card{
+        height:auto;
+    }
+}
+@media(max-width:900px){
+    .section-8 img{
+        width:750px;
+        align-items: center;
+        height:auto;
+    }
+}
+.section-8 .card:hover{
+        background-color: bisque;
+        transition:1s;
+}
+.section-last{
+        background-image: url(https://www.webhouseindia.com/public/images/webhouseindia-footer-background.jpg);
+        background-position:center;
+        background-repeat: no-repeat;
+        background-blend-mode: multiply;
+        padding-top:74px;
+        margin-top:-100px;
+        color:white;
+        font-weight:500;
+        }
+        .section-last ul{
+            list-style:none;
+            padding:0;
+            margin:0;
+            letter-spacing:.1px;
+        }
+        .section-last h6{
+            font-size:24px;
+        }
+        .section-last ul li a{
+            font-size:18px;
+            text-decoration:none;
+            color:white;
+        }
+        .section-last ul li a:hover{
+            color: #f96027;
+            transition:.5s;
+        }
+         @media(max-width:992px){
+            .section-last{
+                position: relative;
+                top:380px;
+                height:700px;
+            }
+ }
+
+</style>
+
+
+<body>
+    <div class="header">
+        <!-- Logo -->
+        <div class="left">
+            <img src="Asset/R-tech-removebg-preview.png" alt="Logo">
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="right">
+            <ul>
+                <li>Home</li>
+                <li>About</li>
+                <li>Page</li>
+
+                <!-- Skills Dropdown -->
+                <li class="dropdown-parent">
+                    Skills <i class="fa-solid fa-caret-down"></i>
+                    <div class="dropdown">
+                        <ul>
+                            <li>Web Development</li>
+                            <li>Graphic Design</li>
+                            <li>Video Editing</li>
+                            <li>App Development</li>
+                            <li>Digital Marketing</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>Contact Us</li>
+            </ul>
+
+            <!-- Search Box -->
+            <input type="text" placeholder="Search anything" class="search-box">
+        </div>
+
+        <!-- Mobile Menu Icon -->
+        <div class="menu d-md-block d-lg-none">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </div>
+
+    <!-- Section-1 -->
+    <div class="container-fluid section-1">
+        <div class="container">
+        <div class="left">
+        <div class="row">
+            <div class="col-lg-6 col-md-12 col-12">
+            <h3>“<span style="color:#d72c2c;">IT Skills </span>Seekho Aur Apna Job-Ready <span style="color:#d72c2c;"> Portfolio </span>Banao.”</h3>
+                <p>Yahin se start karo aur apna IT Career launch karo.</p>
+                <button>Start Learning Today</button>
+            </div>
+            <div class="col-lg-6 col-md-12 col-12">
+                <div class="right">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh-D_5VAy7ySaXqoxjTMKP9IgiifvI9Wx4FuC4eSxvYmcFHtRDn8GlxBx4z3O4yJbbNlkxrIzddlCCh2UG5axHrErhk89qSahnYWz5yc2a1CGyBjEme7RTjNL0Qp_Ef41X4eG8Ywd8pftWlwjPtRm6lmmv4sm5m8BXalwbS0YHxzkRTtViuCyfit4mkTUvi/s2560/technology-and-us-scaled.webp" alt="">
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </div>
+    
+    <!-- Section-2 -->
+    <div class="container-fluid section-2 ">
+        <div class="container">
+            <h1> Why Choose R-Tech Computer?</h1>
+        <div class="row">
+            <div class="col-lg-2 col-md-6 col-6 mt-5">
+                <div class="card align-items-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/10822/10822332.png" alt="">
+                    <h3><span style="color: #d72c2c;">100%</span> Practical <br>Learning</h3>
+                    <p>Sirf theory nahi, real projects ke saath.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 col-6 mt-5">
+                <div class="card align-items-center">
+                    <img src="https://static.vecteezy.com/system/resources/previews/049/302/221/non_2x/personal-growth-icon-editable-stroke-linear-style-sign-for-use-web-design-logo-symbol-illustration-free-vector.jpg" alt="">
+                    <h3>Step by Step <span style="color: #d72c2c;">Skill <br>Growth</span></h3>
+                    <p>Beginner se Advanced level tak.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 col-6 mt-5">
+                <div class="card align-items-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/11213/11213488.png" alt="">
+                    <h3> Internship & <span style="color: #d72c2c;">Placement </span>Support</h3>
+                    <p>Job ke liye guidance aur roadmap.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 col-6 mt-5">
+                <div class="card align-items-center">
+                    <img src="https://l450v.alamy.com/450v/2xmb5r6/loyalty-icon-hand-with-star-icon-related-to-reward-colored-outline-icon-style-business-elements-vector-illustration-2xmb5r6.jpg" alt="">
+                    <h3><span style="color: #d72c2c;">Experienced </span>Faculty</h3>
+                    <p>Industry professionals aur certified trainers.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 col-6 mt-5">
+                <div class="card align-items-center">
+                    <img src="https://thumbs.dreamstime.com/b/hand-holds-insurance-certificate-icon-flat-style-violet-background-78830368.jpg" alt="">
+                    <h3>R-Tech<span style="color: #d72c2c;"> Certificates</span></h3>
+                    <p>Resume me value add aur job ready.</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 col-6 mt-5">
+                <div class="card align-items-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/9746/9746274.png" alt="">
+                    <h3><span style="color: #d72c2c;">Employability </span>Focus</h3>
+                    <p>Sirf sikhana nahi, job-ready banana hamara goal hai.</p>
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-md btn-danger">Explore Our Programmes</button>
+        </div>
+    </div>
+
+    <!-- Section-3 -->
+    <div class="container section-3 mt-4">
+        <h1>Job Ready Courses (Popular Programs)</h1>
+        <div class="Slide">
+    
+                <div class="card">
+                    <img src="https://www.achieversit.com/management/uploads/course_image/web-dev-img1.jpeg" alt="">
+                    <h3>Web Development <br> (Front-End + Back-End)</h3>
+                    <p>HTML, CSS, JS, React, PHP, MySQL, Node.js</p>
+                    <button class="btn btn-md btn-danger">View Details</button>
+                </div>
+        
+        
+                <div class="card">
+                    <img src="https://greenstechnologys.com/images/Graphic%20desigh.jpg" alt="">
+                    <h3>Graphic Design <br> (Beginner to Professionals)</h3>
+                    <p>Photoshop, Illustrator, Canva, UI/UX Basics</p>
+                    <button class="btn btn-md btn-danger">View Details</button>
+                </div>
+            
+            
+                <div class="card">
+                    <img src="https://digitalmotionacademy.com/wp-content/uploads/2025/02/video-editing-course-1024x576.png" alt="">
+                    <h3>Video Editing <br> (Basics to Advanced)</h3>
+                    <p>Premiere Pro, After Effects, CapCut, DaVinci Resolve</p>
+                    <button class="btn btn-md btn-danger">View Details</button>
+                </div>
+            
+            
+                <div class="card">
+                    <img src="https://2softsoftware.com/wp-content/uploads/2024/08/mobile-app-development-2soft-software.jpg" alt="">
+                    <h3>Video Editing <br> (Basics to Advanced)</h3>
+                    <p>Android Studio & Flutter</p>
+                    <button class="btn btn-md btn-danger">View Details</button>
+                </div>
+        
+            
+                <div class="card">
+                    <img src="https://www.whizlabs.com/blog/wp-content/uploads/2019/01/best-digital-marketing-courses.png" alt="">
+                    <h3>Digital Marketing <br> (With Practical)</h3>
+                    <p>Premiere Pro, After Effects, CapCut, DaVinci Resolve</p>
+                    <button class="btn btn-md btn-danger">View Details</button>
+                </div>
+        
+        
+                <div class="card">
+                    <img src="https://ajcollege.org/img/prg.jpeg" alt="">
+                    <h3>Programming Languages <br> (Zero to Advance)</h3>
+                    <p>C, C++, Java, Python</p>
+                    <button class="btn btn-md btn-danger">View Details</button>
+                </div>
+            
+        </div>
+    </div>
+
+    <!-- Section-4 -->
+     <div class="container section-4 mt-5">
+        <h2>Companies Hiring Our Students</h2>
+        <div class="swipe mt-5">
+            <div class="swipe-img">
+                <img src="https://codingage.in/testimonial/DHL.png" alt="">
+                <img src="https://codingage.in/testimonial/hcl.png" alt="">
+                <img src="https://codingage.in/testimonial/hilti.png" alt="">
+                <img src="https://codingage.in/testimonial/ibm.jpg" alt="">
+                <img src="https://codingage.in/testimonial/flipkart.jpg" alt="">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEFopnFlNFLKsRKLcwLXyUDnsxIfFQv3yz8g&s" alt="">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJgKLqyc_rFQaaYM14RBZrbl8u3kD79ouRug&s" alt="">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIgo_xuup_RBfwtnSCMT3buAuDrdxXVFBDiA&s" alt="">
+                <img src="https://www.logoai.com/uploads/output/2025/02/08/562a52c054f32cd0c5b692d9f5fec756.jpg" alt="">
+                <img src="https://media.istockphoto.com/id/1313843101/vector/blue-logistics-logo-with-lines-highway-vector.jpg?s=612x612&w=0&k=20&c=8mueJQSnrwO6Mr-oRp12v3drokq1RJJZj6PWvmFjmWY=" alt="">
+            </div>
+        </div>
+     </div>
+
+        <div class="container video mt-5">
+        <video src="Asset/vdo.mp4" autoplay muted loop playsinline></video>
+        </div>
+    <!-- Section-5 -->
+     <div class="container-fluid section-5 mt-5">
+        <div class="container">
+        <h3>Student Testimonials (Reviews)</h3>
+        <div class="row">
+            <div class="col-lg-6 col-md-12 col-12">
+                <div class="card mt-5">
+                    <img src="https://img.freepik.com/premium-vector/vector-illustration-young-man-face-with-short-brown-hair-cartoon-male-character_87771-31254.jpg?semt=ais_hybrid&w=740&q=80" alt="">
+                    <h2>Aman (Patna)</h2>
+                    <p>Web Developer @ TCS</p>
+                    <span>⭐⭐⭐⭐⭐</span>
+                    <p>Putting together a website is a task, finding the right individual <br>or company is even more complex. I did my search around looking <br>for this particular company that has the ability to create, design and <br>optimized my web site. Thanks God I meet Gus at MiamiWeb,<br> not only they have great taste in design but they can <br>guide you through the process and beyond.</p>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 col-12">
+                <div class="card mt-5">
+                    <img src="https://img.freepik.com/premium-vector/women-beauty-face-clipart-vector-illustration_1123392-5133.jpg" alt="">
+                    <h2>Ritika (Bihar Sharif)</h2>
+                    <p>Graphic Designer @ Local Startup</p>
+                    <span>⭐⭐⭐⭐⭐</span>
+                    <p>High-quality, creative, and meaningful work that aligns with client <br>vision and business goals, alongside excellent communication,<br> timeliness, and professionalism in the process. Clients also praise <br>designers who are detail-oriented, problem-solvers, and can demonstrate <br>their creative process, especially when showing strong portfolio examples and understanding brand guidelines. </p>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 col-12">
+                <div class="card mt-5">
+                    <img src="https://img.freepik.com/premium-vector/vector-illustration-young-man-face-with-short-brown-hair-cartoon-male-character_87771-31254.jpg?semt=ais_hybrid&w=740&q=80" alt="">
+                    <h2>Shivam (Patna)</h2>
+                    <p>Python Developer @ Infosys</p>
+                    <span>⭐⭐⭐⭐⭐</span>
+                    <p>For learning purposes, highly-rated courses and books like <br>Python Crash Course and the University of Michigan's Python for <br>Everybody Specialization provide excellent reviews, while professional <br> reviews of Python developers focus on their practical skills, project success,<br> and ability to work with tools like Git, GitHub, and IDEs such as <br>PyCharm or Visual Studio Code. </p>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 col-12">
+                <div class="card mt-5">
+                    <img src="https://img.freepik.com/premium-vector/women-beauty-face-clipart-vector-illustration_1123392-5133.jpg" alt="">
+                    <h2>Priya (Nalanda)</h2>
+                    <p>Digital Marketing Executive @ Zomato</p>
+                    <span>⭐⭐⭐⭐⭐</span>
+                    <p> Highlights a strong track record of results like improved search rankings <br>and increased leads, combined with excellent communication, <br>a proactive approach to strategy, and a dedicated, professional team <br> Top-rated companies are frequently praised for their strategic <br>thinking, ability to adapt to business needs, and their commitment to <br>delivering measurable outcomes, according to review platforms.</p>
+                </div>
+            </div>
+        </div>
+        </div>
+     </div>
+
+     <!-- review -->
+      <div class="review">
+        <p>Sabhi students ka kehna hai ki faculty supportive hai,<br> practical training best hai aur placement me full help milta hai.</p>
+      </div>
+
+    <div class="section-6">
+  <h4>Real Projects (Hands-On)</h4>
+  <div class="cont">
+    <h3>Students ko banwaya jata hai:</h3>
+    <ul class="project-list">
+      <li>🛒 E-commerce Website <span>(HTML, CSS, JS, PHP, MySQL)</span></li>
+      <li>🍔 Food Ordering App <span>(React + Node.js)</span></li>
+      <li>🎥 Video Streaming Platform <span>(Python + Django + REST API)</span></li>
+      <li>📱 Mobile App <span>(Flutter) – Daily Task Management</span></li>
+    </ul>
+  </div>
+</div>
+
+    <div class="container section-7 mt-4">
+        <h3> Career Support</h3>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 col-6">
+                <div class="card">
+                    <h2>🎯 Free Counselling Session</h2>
+                    <p>Career roadmap samjhate hain.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <div class="card">
+                    <h2>💼 Interview Preparation</h2>
+                    <p>Mock interviews aur placement support.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <div class="card">
+                    <h2>🗣 Soft Skills Training</h2>
+                    <p>Communication & confidence building.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <div class="card">
+                    <h2>⚡ Freelancing & Entrepreneurship Training </h2>
+                    <p>Khud ka career grow karne ka option.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="rating mt-5">
+        <h4><img src="https://www.webhouseindia.com/public/front/images/google-logo.svg" alt=""> Google Reviews: <span style="color:#f96027;"> 4.9/5 (200+ Reviews)</span></h4>
+            <h2><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></h2>
+        <p>Students ne hamare practical learning aur placement support ko sabse zyada appreciate kiya hai.</p>
+    </div>
+
+    <div class="container section-8 mt-4 text-align-center ">
+        <h5>For More Information Contact R-tech Computer</h5>
+        <div class="row">
+            <div class="col-lg-8 col-md-12 col-12">
+                <img src="https://lh3.googleusercontent.com/VKEIvvokZHFk7Sw1pNk9VChgkXzN_Jz8oYr5JHIK4qeHZtCDwDUuy_qh6O4S3Qb2oyGe6kBSvmOw5xlDguenjeENosM8TTfDUsZvIeY=w609" alt="">
+            </div>
+                <div class="col-lg-4 col-md-12 col-12">
+                    <div class="card">
+                        <h2>Get More Information About us</h2>
+                        <p>Enter Your Personal Information For Consultation About you</p>
+                        <input type="text" placeholder="Enter Your Name">
+                        <input type="number" placeholder="Enter Your Mobile No.">
+                        <input type="email" placeholder="Enter Your Email">
+                        <button class="btn btn-lg">Submit</button>
+                        <p style="margin-top:10px;">Call for Consultancy</p>
+                        <button style="width:200px; border-radius:40px; background-color:white; color:black; text-align: center; align-items: center;"><i class="fa-solid fa-phone-volume"></i> +91 9432996731</button>
+                    </div>
+                </div>
+
+        </div>
+    </div>
+
+    <div class="container-fluid section-last mt-5">
+        <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 col-6">
+                <h6>Helpful Menu</h6>
+                <ul>
+                    <li><a href="">>Home</a></li>
+                    <li><a href="">>About us</a></li>
+                    <li><a href="">>Why choose us ?</a></li>
+                    <li><a href="">>How we work</a></li>
+                    <li><a href="">>FAQS</a></li>
+                    <li><a href="">>Terms & Condition</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <h6>Services</h6>
+                <ul>
+                    <li><a href="">>Website Design</a></li>
+                    <li><a href="">>Ecommerce Website</a></li>
+                    <li><a href="">>Web Application</a></li>
+                    <li><a href="">>Mobile Application</a></li>
+                    <li><a href="">>UI/UX Designing</a></li>
+                    <li><a href="">>SEO/SEM</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <h6>Quick Links</h6>
+                <ul>
+                    <li><a href="">>Work Portfolio</a></li>
+                    <li><a href="">>Client Reviews</a></li>
+                    <li><a href="">>Carrers</a></li>
+                    <li><a href="">>Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <h6>Supports</h6>
+                <ul>
+                    <li><a href=""><i class="fa-solid fa-location-dot"></i>Building No.-159, 3rd Floor, Bhagwat Nagar Main Rd, near Your’s Super Market, Kumhrar, Patna, Bihar 800026</a></li>
+                    <li><a href=""><i class="fa-solid fa-phone-volume"></i>+91 9709796347 (India)</a></li>
+                    <li><a href=""><i class="fa-solid fa-phone"></i>+974 31552635 (Doha, Qatar)</a></li>
+                    <li><a href=""><i class="fa-solid fa-envelope"></i>Info@Rtechcomputer.com
+                    <li><a href=""><i class="fa-solid fa-envelope"></i>Support@Rtech.com</a></li>
+                </ul>
+            </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+<!-- JavaScript -->
+    <script>
+        let index = 0;
+        const slideContainer = document.querySelector(".Slide");
+        const cards = document.querySelectorAll(".Slide .card");
+        const totalcards = cards.length;
+        const cardWidth = cards[0].offsetWidth + 20;
+        const visibleCards = 3;
+         
+        function showSlide(){ 
+            index ++;
+            if (index < 0) index = totalcards - visibleCards;
+            if (index > totalcards - visibleCards) index = 0;
+            slideContainer.style.transform = "translateX(" + (-index * cardWidth) + "px)";
+}
+            setInterval(showSlide,2000);
+    </script>
+</body>
+</html>
